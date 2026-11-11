@@ -83,7 +83,7 @@ which brew
 
 ## 7.清理旧的升级包
 
-⚠️ 注意：如果一个包当前有可更新的版本没有更新，执行清理时候只会提示一个警告，而不会执行清理操作。需要先升级到最新版本，值执行清理。
+⚠️ 注意：如果一个包当前有可更新的版本没有更新，执行清理时候只会提示一个警告，而不会执行清理操作。需要先升级到最新版本，再执行清理。
 
 ```bash
 # 查看哪些包可清理
@@ -110,7 +110,7 @@ which brew
 
 ```bash
 # 清理无效的关联，且清理与之相关的位于/Applications和~/Applications中的无用App链接
-➜  ~ brew prune
+➜  ~ brew cleanup --prune-prefix
 
 # 将指定软件的安装文件symlink到Homebrew上
 ➜  ~ brew link 包名

@@ -34,6 +34,10 @@ export async function GET(context: APIContext) {
 				link: url(`/posts/${post.slug}/`),
 				content: sanitizeHtml(parser.render(cleanedContent), {
 					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
+					// 相对路径的图片在订阅源里无法解析，直接去掉，避免坏图
+					exclusiveFilter: (frame) =>
+						frame.tag === "img" &&
+						!/^(https?:)?\/\//i.test(frame.attribs.src || ""),
 				}),
 			};
 		}),

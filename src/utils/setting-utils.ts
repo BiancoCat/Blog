@@ -49,6 +49,23 @@ export function applyThemeToDocument(theme: LIGHT_DARK_MODE) {
 		"data-theme",
 		expressiveCodeConfig.theme,
 	);
+
+	// 让 giscus 评论区跟随明暗模式
+	const giscusFrame = document.querySelector<HTMLIFrameElement>(
+		"iframe.giscus-frame",
+	);
+	giscusFrame?.contentWindow?.postMessage(
+		{
+			giscus: {
+				setConfig: {
+					theme: document.documentElement.classList.contains("dark")
+						? "dark"
+						: "light",
+				},
+			},
+		},
+		"https://giscus.app",
+	);
 }
 
 export function setTheme(theme: LIGHT_DARK_MODE): void {

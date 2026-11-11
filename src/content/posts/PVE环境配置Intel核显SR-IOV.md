@@ -55,11 +55,11 @@ echo "devices/pci0000:00/0000:00:02.0/sriov_numvfs = 7" >> /etc/sysfs.conf
 # 下载地址：https://github.com/strongtz/i915-sriov-dkms/releases
 dpkg -i i915-sriov-dkms_*_amd64.deb
 ```
-5. 重启系统使配置生效
+6. 重启系统使配置生效
 ```
 reboot
 ```
-6. 验证配置是否生效
+7. 验证配置是否生效
 ```
 lspci
 
@@ -75,7 +75,7 @@ root@longtailpve:~# lspci
 00:02.6 VGA compatible controller: Intel Corporation Alder Lake-N [UHD Graphics]
 00:02.7 VGA compatible controller: Intel Corporation Alder Lake-N [UHD Graphics]
 ```
-7. PVE 查看显卡占用情况
+8. PVE 查看显卡占用情况
 ```
 intel_gpu_top -d sriov
 ```

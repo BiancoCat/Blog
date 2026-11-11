@@ -35,9 +35,6 @@
   strong {
     @apply transition;
   }
-  .card-shadow {
-    @apply drop-shadow-[0_2px_4px_rgba(0,0,0,0.005)];
-  }
   .expand-animation {
     @apply relative before:ease-out before:transition active:bg-none hover:before:bg-[var(--btn-plain-bg-hover)] active:before:bg-[var(--btn-plain-bg-active)] z-0
         before:absolute before:rounded-[inherit] before:inset-0 before:scale-[0.85] hover:before:scale-100 before:-z-10;
@@ -123,17 +120,10 @@
   .text-30 {
     @apply text-black/30 dark:text-white/30;
   }
-  .text-25 {
-    @apply text-black/25 dark:text-white/25;
-  }
 
   .meta-icon {
     @apply w-8 h-8 transition rounded-md flex items-center justify-center bg-[var(--btn-regular-bg)]
         text-[var(--btn-content)] mr-2;
-  }
-  .with-divider {
-    @apply before:content-['/'] before:ml-1.5 before:mr-1.5 before:text-[var(--meta-divider)] before:text-sm
-        before:font-medium before:first-of-type:hidden before:transition;
   }
 
   .btn-regular-dark {

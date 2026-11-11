@@ -22,7 +22,7 @@ wget -O -  https://get.acme.sh | sh
 
 2. 通用证书申请  
 ```
-export CF_Token="fC4XOyTvYNUvxzsuSBNKn6uaEnqO1FOVSMN1vdL6"
+export CF_Token="<你的 Cloudflare API Token>"
 acme.sh --set-default-ca --server letsencrypt
 acme.sh --issue --dns dns_cf -d bianco.cat -d '*.bianco.cat'
 ```

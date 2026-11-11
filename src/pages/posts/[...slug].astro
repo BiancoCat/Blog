@@ -24,9 +24,10 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await entry.render();
 
-const { remarkPluginFrontmatter } = await entry.render();
+// entry.slug 会被小写化并去掉特殊字符，不能用来拼 GitHub 上的文件路径，这里用保留原始文件名的 entry.id
+const editPath = entry.id.split("/").map(encodeURIComponent).join("/");
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -52,11 +53,6 @@ const jsonLd = {
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
             {}
         ]}>
-            <button onclick="goBack()" class="btn-card rounded-2xl w-fit px-2 h-[2.5rem] flex items-center gap-0 mb-5 transition hover:bg-[var(--btn-plain-bg-hover)] active:scale-95">
-            <Icon name="material-symbols:arrow-back-rounded" class="text-[2rem] text-[var(--primary)]" />
-            <div class="text-black/75 dark:text-white/75 font-bold">Back</div>
-        </button>
-
         <script is:inline>
             function goBack() {
                 // 获取当前页面的 slug (例如 /posts/my-story -> my-story)
@@ -80,6 +76,13 @@ const jsonLd = {
 
             <!-- word count and reading time -->
             <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
+                <!-- 返回：与字数、阅读时间同款的小图标，悬停时变主题色 -->
+                <button onclick="goBack()" aria-label="返回" class="group flex flex-row items-center transition hover:text-[var(--primary)] active:scale-95">
+                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 group-hover:bg-[var(--btn-regular-bg)] group-hover:text-[var(--primary)] flex items-center justify-center mr-2">
+                        <Icon name="material-symbols:arrow-back-rounded"></Icon>
+                    </div>
+                    <div class="text-sm">返回</div>
+                </button>
                 <div class="flex flex-row items-center">
                     <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
                         <Icon name="material-symbols:notes-rounded"></Icon>
@@ -168,7 +171,7 @@ const jsonLd = {
                             <div class="flex-1">
                                 <p class="text-black/80 dark:text-white/80 text-sm mb-1">发现错误或想要改进这篇文章？</p>
                                 <a 
-                                    href={`${gitHubEditConfig.baseUrl}/${entry.slug}.md`}
+                                    href={`${gitHubEditConfig.baseUrl}/${editPath}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     class="inline-flex items-center gap-1 text-[var(--primary)] hover:text-[oklch(0.65_0.16_var(--hue))] text-sm font-medium transition-colors"
@@ -185,20 +188,48 @@ const jsonLd = {
 
             {licenseConfig.enable && <License title={entry.data.title} slug={entry.slug} pubDate={entry.data.published} class="mb-6 rounded-xl license-container onload-animation"></License>}
 
-            <script src="https://giscus.app/client.js"
-                data-repo="BiancoCat/Blog"
-                data-repo-id="R_kgDOQqPeJw"
-                data-category="Polls"
-                data-category-id="DIC_kwDOQqPeJ84Cz6ae"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="light"
-                data-lang="zh-CN"
-                crossorigin="anonymous"
-                async>
+            <!-- giscus 评论：加载时按当前明暗模式选主题，之后的切换由 setting-utils 里的 postMessage 同步 -->
+            <div class="giscus"></div>
+            <script is:inline>
+                (function () {
+                    const s = document.createElement("script");
+                    s.src = "https://giscus.app/client.js";
+                    const attrs = {
+                        "data-repo": "BiancoCat/Blog",
+                        "data-repo-id": "R_kgDOQqPeJw",
+                        "data-category": "Polls",
+                        "data-category-id": "DIC_kwDOQqPeJ84Cz6ae",
+                        "data-mapping": "pathname",
+                        "data-strict": "0",
+                        "data-reactions-enabled": "1",
+                        "data-emit-metadata": "0",
+                        "data-input-position": "bottom",
+                        "data-theme": document.documentElement.classList.contains("dark") ? "dark" : "light",
+                        "data-lang": "zh-CN",
+                    };
+                    for (const k in attrs) s.setAttribute(k, attrs[k]);
+                    s.crossOrigin = "anonymous";
+                    s.async = true;
+                    document.getElementById("post-container").appendChild(s);
+
+                    // giscus 加载期间如果切换了明暗模式，那次 postMessage 会因为 iframe 还没就绪而丢失。
+                    // 所以在每个 iframe 发来第一条消息（表示已就绪）时，按当前模式再同步一次。
+                    if (!window.__giscusThemeSync) {
+                        window.__giscusThemeSync = true;
+                        window.addEventListener("message", function (e) {
+                            if (e.origin !== "https://giscus.app") return;
+                            const frame = document.querySelector("iframe.giscus-frame");
+                            if (!frame || frame.dataset.themeSynced) return;
+                            frame.dataset.themeSynced = "1";
+                            const current = document.documentElement.classList.contains("dark") ? "dark" : "light";
+                            let initial = null;
+                            try { initial = new URL(frame.src).searchParams.get("theme"); } catch (_) {}
+                            if (initial !== current && frame.contentWindow) {
+                                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: current } } }, "https://giscus.app");
+                            }
+                        });
+                    }
+                })();
             </script>
 
         </div>

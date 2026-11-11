@@ -3,7 +3,7 @@ title: ROS + Debian 13 + daed 旁路由：国外正常、国内网站无法访�
 published: 2026-09-19
 description: ''
 image: ''
-tags: [Linux, Debian, Dead]
+tags: [Linux, Debian, daed]
 category: '随记'
 draft: false 
 lang: ''

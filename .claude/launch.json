@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "blog-dev", "runtimeExecutable": "npx", "runtimeArgs": ["-y", "pnpm@9.14.4", "dev"], "port": 4321}
+  ]
+}

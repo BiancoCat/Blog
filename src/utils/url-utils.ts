@@ -1,10 +1,13 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 
-export function pathsEqual(path1: string, path2: string) {
-	const normalizedPath1 = path1.replace(/^\/|\/$/g, "").toLowerCase();
-	const normalizedPath2 = path2.replace(/^\/|\/$/g, "").toLowerCase();
-	return normalizedPath1 === normalizedPath2;
+// 主页及其分页（/、/2/、/3/ …）都算作“主页”
+export function isHomePath(path: string) {
+	let pathname = path.replace(/[?#].*$/, "");
+	if (!pathname.endsWith("/")) pathname += "/";
+	const base = url("/"); // 始终以 / 开头和结尾，例如 "/" 或 "/blog/"
+	if (!pathname.startsWith(base)) return false; // 站点 base 范围之外
+	return /^(\d+\/)?$/.test(pathname.slice(base.length));
 }
 
 function joinUrl(...parts: string[]): string {
