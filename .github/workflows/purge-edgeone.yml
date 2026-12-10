@@ -1,0 +1,30 @@
+name: Purge EdgeOne Cache
+
+on:
+  check_run:
+    types: [completed]
+
+jobs:
+  purge:
+    if: >-
+      github.event.check_run.name == 'Workers Builds: blog' &&
+      github.event.check_run.conclusion == 'success' &&
+      github.event.check_run.check_suite.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install tccli
+        run: pip install tccli
+
+      - name: Purge EdgeOne Cache
+        env:
+          TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+          TENCENTCLOUD_REGION: ap-guangzhou
+          EDGEONE_ZONE_ID: ${{ vars.EDGEONE_ZONE_ID }}
+          EDGEONE_DOMAIN: ${{ vars.EDGEONE_DOMAIN }}
+        run: |
+          tccli teo CreatePurgeTask \
+            --ZoneId "$EDGEONE_ZONE_ID" \
+            --Type "purge_host" \
+            --Method "invalidate" \
+            --Targets "[\"$EDGEONE_DOMAIN\"]"
