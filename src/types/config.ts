@@ -1,6 +1,8 @@
 import type { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants";
 
 export type SiteConfig = {
+	theme: "letter" | "classic";
+	letterIntro: boolean;
 	title: string;
 	subtitle: string;
 
@@ -84,6 +86,7 @@ export type LIGHT_DARK_MODE =
 
 export type ExpressiveCodeConfig = {
 	theme: string;
+	lightTheme?: string;
 };
 
 export type GitHubEditConfig = {

@@ -10,6 +10,8 @@ import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	title: "BiancoCat Blog",
+	theme: "letter", // "letter" 猫窝来信，"classic" 原版毛玻璃
+	letterIntro: true, // 来信主题每个标签页首次访问首页时播放开信动画
 	subtitle: "Bianco 的猫窝",
 	lang: "zh_CN", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
@@ -90,9 +92,9 @@ export const licenseConfig: LicenseConfig = {
 };
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	// Note: Some styles (such as background color) are being overridden, see the astro.config.mjs file.
-	// Please select a dark theme, as this blog theme currently only supports dark background color
-	theme: "github-dark",
+	// 来信主题的代码高亮跟随页面明暗模式，经典主题保留深色代码框。
+	theme: siteConfig.theme === "letter" ? "catppuccin-mocha" : "github-dark",
+	lightTheme: siteConfig.theme === "letter" ? "catppuccin-latte" : undefined,
 };
 
 export const gitHubEditConfig: GitHubEditConfig = {

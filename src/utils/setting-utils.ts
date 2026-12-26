@@ -47,7 +47,9 @@ export function applyThemeToDocument(theme: LIGHT_DARK_MODE) {
 	// Set the theme for Expressive Code
 	document.documentElement.setAttribute(
 		"data-theme",
-		expressiveCodeConfig.theme,
+		document.documentElement.classList.contains("dark")
+			? expressiveCodeConfig.theme
+			: expressiveCodeConfig.lightTheme ?? expressiveCodeConfig.theme,
 	);
 
 	// 让 giscus 评论区跟随明暗模式

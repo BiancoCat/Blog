@@ -20,6 +20,10 @@ import type { Favicon } from "../types/config";
 import { isHomePath, url } from "../utils/url-utils";
 import myBackground from "../assets/images/banner.webp";
 import "katex/dist/katex.css";
+import "../styles/variables.styl";
+import "../styles/blog.css";
+import "../styles/markdown-extend.styl";
+import letterStyles from "../styles/letter.css?url";
 
 interface Props {
 	title?: string;
@@ -46,7 +50,8 @@ if (!banner || typeof banner !== "string" || banner.trim() === "") {
 // TODO don't use post cover as banner for now
 banner = siteConfig.banner.src;
 
-const enableBanner = siteConfig.banner.enable;
+const isLetter = siteConfig.theme === "letter";
+const enableBanner = !isLetter && siteConfig.banner.enable;
 
 let pageTitle: string;
 if (title) {
@@ -74,7 +79,7 @@ const bannerOffset =
 ---
 
 <!DOCTYPE html>
-<html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]"
+<html lang={siteLang} data-blog-theme={siteConfig.theme} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]"
 	  data-overlayscrollbars-initialize
 >
 	<head>
@@ -144,6 +149,7 @@ const bannerOffset =
 		}}></style>  <!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why -->
 
 
+		{isLetter && <link rel="stylesheet" href={letterStyles} />}
 		<slot name="head"></slot>
 
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
@@ -154,7 +160,7 @@ const bannerOffset =
 	>
 		<ConfigCarrier></ConfigCarrier>
 
-		{!enableBanner && (
+		{!enableBanner && !isLetter && (
 			<div class="fixed inset-0 z-[-1]">
 				<img 
 					src={myBackground.src} 
@@ -221,7 +227,6 @@ import {
 	BANNER_HEIGHT_EXTEND,
 	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT
 } from "../constants/constants";
-import { siteConfig } from '../config';
 
 /* Preload fonts */
 // (async function() {
@@ -363,7 +368,7 @@ function initCustomScrollbar() {
 }
 
 function showBanner() {
-	if (!siteConfig.banner.enable) return;
+	if (!bannerEnabled) return;
 
 	const banner = document.getElementById('banner');
 	if (!banner) {

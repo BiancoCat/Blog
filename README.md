@@ -2,7 +2,24 @@
 
 ## 基于 [🍥Fuwari](https://github.com/saicaca/fuwari) 魔改开发的自用博客。
 
-![Preview Image](./home.png)
+## 选择主题
+
+在 [src/config.ts](./src/config.ts) 的 `siteConfig` 里设置主题，保存后重新构建即可切换。文章内容和明暗模式设置会保留。
+
+| 配置 | 效果 |
+| --- | --- |
+| `theme: "letter"` | 猫窝来信，使用方格纸、信封页头和邮戳卡片 |
+| `theme: "classic"` | 原版背景图和毛玻璃卡片，沿用原有的 `banner` 和 `themeColor` 设置 |
+| `letterIntro: true` | 每个标签页首次直接访问首页时播放开信动画。点击画面可跳过，点击页头的信封可重播 |
+| `letterIntro: false` | 关闭自动播放，保留信封插画和手动重播 |
+
+开信动画只在来信主题下启用。系统选择减少动态效果时，信封保持静止。信封使用 `profileConfig.avatar`，页头使用 `siteConfig.subtitle`、`profileConfig.bio` 和 `profileConfig.links`。
+
+<details><summary>原版主题预览</summary>
+
+![原版主题](./home.png)
+
+</details>
 
 ## ✨ 功能特性
 

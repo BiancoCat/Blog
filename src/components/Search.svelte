@@ -76,7 +76,12 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		}
 
 		result = searchResults;
-		setPanelVisibility(result.length > 0, isDesktop);
+		// A new Pagefind event after a Swup visit can finish an old query.
+		// Only the focused desktop input should reopen its results.
+		setPanelVisibility(
+			result.length > 0 && !!document.activeElement?.closest("#search-bar"),
+			isDesktop,
+		);
 	} catch (error) {
 		console.error("Search error:", error);
 		result = [];
