@@ -1,0 +1,99 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { profileConfig } from "@/config";
+import image from "@assets/images/avatar.webp";
+import Documents from "./Documents.astro";
+import Symbols from "./Symbols.astro";
+import controller from "./desktop.js?raw";
+import "./classic.css";
+import "./desktop.css";
+import "./toys.css";
+import toys from "./toys.js?raw";
+
+const avatar = image.src;
+const apps = [["me","读我"],["site","关于本站"],["toys","玩具箱"],["book","通讯录"],["paint","画邮票"],["trash","废纸篓"]];
+---
+<MainGridLayout title="关于" description="欢迎来 Bianco 的猫窝。打开我的电脑，转一颗扭蛋，玩一局翻翻乐，画一枚自己的邮票。">
+  <script slot="head" type="module" is:inline set:html={controller + "\n" + toys}></script>
+  <bianco-classic class="bc-stage" data-form="desk">
+    <Symbols/>
+    <div class="bc-paper">
+      <div class="bc-mail" aria-hidden="true"></div>
+      <svg class="bc-marks" viewBox="0 0 90 100" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="m30 9 4 18 13 5-14 4-6 17-3-17-15-6 16-3z" fill="#f9d28f"/>
+          <path d="m55 47 3 10 10 4-11 2-4 10-2-10-9-4 10-2z"/>
+          <path d="M31 75 17 86m21-2-6 11M24 66l-13 3"/>
+        </g>
+      </svg>
+      <div class="bc-machine">
+        <div class="bc-base"></div>
+        <div class="bc-case">
+          <svg class="bc-grain" aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" filter="url(#bc-grain)"/></svg>
+          <div class="bc-bevel"><div class="bc-rim">
+            <div class="bc-crt">
+              <div class="bc-menu" aria-hidden="true"><svg><use href="#bc-mini"/></svg><span>文件</span><span>显示</span><span>特别</span><time class="bc-time"></time></div>
+              <div class="bc-work">
+                <div class="bc-desk" aria-hidden="true">
+                  {apps.slice(0,4).map(([icon, label])=><div class="bc-icon" data-shortcut={icon} aria-pressed={icon==="me"?"true":"false"}><svg><use href={"#bc-"+icon}/></svg><span>{label}</span></div>)}
+                </div>
+                <article class="bc-window">
+                  <div class="bc-bar"><i></i><div class="bc-lines"></div><b>读我.txt</b><div class="bc-lines"></div><i></i></div>
+                  <div class="bc-page">
+                    <div class="bc-hello">
+                      <div class="bc-photo" data-shortcut="portrait"><img src={avatar} width="84" height="84" alt={profileConfig.name}/></div>
+                      <div><h1><span>嗨，我是</span> <span>{profileConfig.name}。</span></h1><p class="bc-sub">{profileConfig.bio}</p></div>
+                    </div>
+                    <p>我喜欢折腾家里的网络，也喜欢在网页里藏些小机关。这台电脑借你玩一会儿。要是猫醒了，记得替我摸摸它。</p>
+                    <div class="bc-sign"><em>Bianco</em><span class="bc-action">进入桌面 →</span></div>
+                  </div>
+                </article>
+              </div>
+              <button type="button" class="bc-enter" aria-label="点亮屏幕，进入 Bianco Classic 桌面" data-start="me"></button>
+            </div>
+          </div></div>
+          <div class="bc-chin">
+            <div class="bc-brand"><span><svg aria-hidden="true"><use href="#bc-badge"/></svg></span>Bianco Classic</div>
+            <button class="bc-drive" type="button" data-start="secret" aria-label="读取隐藏软盘"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <Documents avatar={avatar} />
+    <dialog aria-label="Bianco Classic 桌面">
+      <div class="bc-os">
+        <div class="bc-menu">
+          <button data-open="system" aria-label="关于本机" title="关于本机"><svg><use href="#bc-mini"/></svg><strong>Bianco</strong></button>
+          <button data-menu="file" aria-expanded="false">文件</button>
+          <button data-menu="view" aria-expanded="false">显示</button>
+          <button data-menu="special" aria-expanded="false">特别</button>
+          <time class="bc-time"></time>
+          <button class="bc-exit" data-cmd="exit" aria-label="退出桌面，返回关于页">退出 ↗</button>
+        </div>
+        <div class="bc-pop" hidden></div>
+        <div class="bc-field">
+          <div class="bc-os-icons">
+            {apps.map(([icon,label])=><button class="bc-icon" data-open={icon} aria-pressed="false"><svg aria-hidden="true"><use href={"#bc-"+icon}/></svg><span>{label}</span></button>)}
+          </div>
+          <div class="bc-windows"></div>
+        </div>
+      </div>
+      <button class="bc-boot" data-cmd="skip" hidden aria-label="跳过开机动画">
+        <svg><use href="#bc-kitty"/></svg><b>Bianco Classic</b><i></i>
+      </button>
+      <button class="bc-sleep" data-cmd="wake" hidden aria-label="唤醒猫咪">
+        <div><svg><use href="#bc-night"/></svg><time class="bc-time"></time><span>轻触唤醒</span></div>
+      </button>
+    </dialog>
+    <template id="bc-frame">
+      <section class="bc-window" role="region">
+        <div class="bc-bar">
+          <button aria-label="关闭窗口" data-cmd="close"><i></i></button>
+          <div class="bc-lines"></div><b></b><div class="bc-lines"></div>
+          <button aria-label="放大窗口" data-task="zoom" data-cmd="zoom"><i></i></button>
+        </div>
+        <div class="bc-page" tabindex="0"></div>
+      </section>
+    </template>
+  </bianco-classic>
+</MainGridLayout>

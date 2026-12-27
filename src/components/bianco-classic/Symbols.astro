@@ -1,0 +1,71 @@
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="bc-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <linearGradient id="bc-stripes" x2="0" y2="1">
+        <stop stop-color="#77a463" offset=".18"/><stop stop-color="#e9b544" offset=".18"/>
+        <stop stop-color="#e9b544" offset=".36"/><stop stop-color="#e68a43" offset=".36"/>
+        <stop stop-color="#e68a43" offset=".52"/><stop stop-color="#ce5755" offset=".52"/>
+        <stop stop-color="#ce5755" offset=".67"/><stop stop-color="#9c6091" offset=".67"/>
+        <stop stop-color="#9c6091" offset=".84"/><stop stop-color="#528ca4" offset=".84"/>
+      </linearGradient>
+      <symbol id="bc-badge" viewBox="0 0 20 18">
+        <path fill="url(#bc-stripes)" d="M2 1h2v1h2v2h8V2h2V1h2v6h1v7h-2v2h-3v1H6v-1H3v-2H1V7h1z"/>
+      </symbol>
+      <symbol id="bc-mini" viewBox="0 0 20 18">
+        <path fill="currentColor" fill-rule="evenodd" d="M2 1h2v1h2v2h8V2h2V1h2v6h1v7h-2v2h-3v1H6v-1H3v-2H1V7h1z M5 8v4h2V8zm8 0v4h2V8zM9 12v2h2v-2z"/>
+      </symbol>
+      <symbol id="bc-kitty" viewBox="0 0 46 38">
+        <g fill="currentColor">
+          <path d="M7 4h3v1h2v2h2v2h2V8h9v1h2V7h2V5h2V4h3v11h2v3h1v9h-2v3h-3v2H9v-2H6v-3H4v-9h1v-3h2z"/>
+          <path fill="var(--paper)" d="M9 6h1v1h2v2h2v2h3v-1h7v1h4V9h2V7h2v9h2v3h1v7h-2v2h-3v2H10v-2H8v-2H6v-7h1v-3h2z"/>
+          <path fill="var(--blush)" d="M10 10h1v1h2v2h-3zm21 0h-1v1h-2v2h3zM8 23h5v2H8zm20 0h5v2h-5z"/>
+          <path d="M13 18h3v4h-3zm12 0h3v4h-3zM19 22h3v2h-1v1h2v-1h1v2h-4v-1h-1v1h-3v-2h1v1h2z"/>
+          <path d="M0 20h5v1H0zm1 5h4v1H1zm35-5h5v1h-5zm0 5h4v1h-4zM5 31h31v2H5z"/>
+          <path d="M11 29h2v-1h5v1h1v5h-2v1h-5v-1h-1zm11 0h2v-1h5v1h1v5h-2v1h-5v-1h-1z"/>
+          <path fill="var(--paper)" d="M13 30h4v3h-4zm11 0h4v3h-4z"/>
+          <path fill="var(--blush)" d="M36 4h2V3h2v2h2V3h2v1h2v3h-2v2h-2v2h-2V9h-2V7h-2z"/>
+        </g>
+      </symbol>
+      <symbol id="bc-me" viewBox="0 0 32 32">
+        <path d="M5 1h15v2h2v2h2v2h2v2h2v22H5z" fill="currentColor"/>
+        <path d="M7 3h12v8h7v18H7zM21 6h1v1h1v1h1v1h-3z" fill="var(--paper)"/>
+        <path d="M10 7h5v2h-5zm0 5h7v2h-7zm0 4h13v2H10zm0 4h13v2H10zm0 4h8v2h-8z" fill="currentColor"/>
+      </symbol>
+      <symbol id="bc-site" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M1 6h2V4h10v2h2v2h14v2h2v17h-2v2H3v-2H1z"/>
+        <path fill="var(--paper)" d="M3 6h9v2h2v2h15v1H3zm0 7h26v14H3z"/>
+        <path fill="currentColor" d="M4 24h1v2H4zm2 1h21v1H6zm21-11h1v11h-1z"/>
+      </symbol>
+      <symbol id="bc-log" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M2 2h25v2h2v2h1v24H2z"/>
+        <path fill="var(--paper)" d="M8 4h16v9H8zm-1 13h18v11H7zM4 25h2v2H4z"/>
+        <path fill="currentColor" d="M18 5h4v7h-4zM9 19h14v1H9zm0 3h14v1H9zm0 3h8v1H9z"/>
+      </symbol>
+      <symbol id="bc-book" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M0 5h32v23H0z"/>
+        <path fill="var(--paper)" d="M2 7h28v19H2z"/>
+        <path fill="currentColor" d="M2 8h2v2h2v2h3v2h2v2h3v2h4v-2h3v-2h2v-2h3v-2h2V8h2v3h-2v2h-2v2h-3v2h-1v1h2v2h2v2h2v2h2v2h-3v-2h-2v-2h-2v-2h-2v-2h-2v2h-6v-2h-2v2H9v2H7v2H5v2H2v-2h2v-2h2v-2h2v-2h2v-1H9v-2H6v-2H4v-2H2z"/>
+      </symbol>
+      <symbol id="bc-night" viewBox="0 0 52 32">
+        <path fill="currentColor" d="M0 29h7v-2H5v-9h1v-7h2v2h2v2h2v1h7v-1h2v-2h2v-2h2v5h2v-2h4v-1h7v1h4v2h2v3h2v7h2v3h4v2H0zm8-8v2h5v-1h-3v-1zm9 1v1h5v-2h-2v1zm-3 2v1h2v-1zm12-5v6h-2v2h-3v1h4v-2h2v-7zm6 4v1h10v-1zm-2 1v3h2v-3zm2 3v1h13v-1zM7 5h5v2h-2v2H8v1h4v1H6V9h2V7h2V6H7zm7-5h7v2h-2v2h-2v2h4v1h-7V5h2V3h2V1h-4z" fill-rule="evenodd"/>
+      </symbol>
+      <symbol id="bc-toys" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M7 3h18v2h3v3h2v6h-2v3h-3v2h3v9h2v3H2v-3h2v-9h3v-2H4v-3H2V8h2V5h3z"/>
+        <path fill="var(--paper)" d="M7 6h18v1h2v2h1v4h-2v3H6v-3H4V9h1V7h2zM6 21h20v7H6z"/>
+        <path fill="currentColor" d="M8 10h4v4H8zm6-3h4v4h-4zm6 4h4v4h-4zm-7 12h6v2h-6z"/>
+      </symbol>
+      <symbol id="bc-trash" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M11 0h10v3h6v2h3v3h-2v2h-1v9h-1v8h-1v3H7v-3H6v-8H5v-9H4V8H2V5h3V3h6z"/>
+        <path fill="var(--paper)" d="M13 2h6v2h-6zM5 6h22v1H5zm2 4h18v9h-1v8h-1v1H9v-1H8v-8H7z"/>
+        <path fill="currentColor" d="M10 12h2v13h-2zm5 0h2v13h-2zm5 0h2v13h-2z"/>
+      </symbol>
+      <symbol id="bc-paint" viewBox="0 0 32 32">
+        <path fill="currentColor" d="M1 6h2V4h4V2h17v2h5v2h2v19h-2v3H3v-3H1z"/>
+        <path fill="var(--paper)" d="M3 7h2V6h4V4h13v2h5v1h2v16h-2v3H5v-2H3z"/>
+        <path fill="currentColor" d="M6 10h3v3H6zm6-3h3v3h-3zm6 0h3v3h-3zm6 3h3v3h-3zM6 19h5v4H6zm8 2h2v-4h3v-2h3v-2h2v4h-2v2h-2v3h-2v2h-5z"/>
+      </symbol>
+    </defs>
+  </svg>

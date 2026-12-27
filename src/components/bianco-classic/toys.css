@@ -1,0 +1,68 @@
+.bc-stage .bc-windows [data-id="toys"] .bc-page {padding:20px 24px 22px}
+.bc-stage .bc-windows .bc-page .bc-toys {max-width:520px;font-size:16px;line-height:1.5;text-align:center}
+.bc-stage .toy-tabs {display:grid;grid-template-columns:1fr 1fr 1.4fr;margin-bottom:18px;border:2px solid var(--ink)}
+.bc-stage .toy-tabs button {font-weight:600;padding:8px 0;white-space:nowrap}
+.bc-stage .toy-tabs button+button {border-left:1px solid var(--ink)}
+.bc-stage .toy-tabs [aria-pressed="true"] {background:var(--ink);color:var(--paper)}
+.bc-stage .toy-tabs small {font:14px Consolas,monospace}
+.bc-stage .toy-vendor {min-height:225px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px 10px;gap:6px;isolation:isolate;position:relative}
+.bc-stage .toy-vendor:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(currentColor .8px,transparent 1px) center/7px 7px;opacity:.19}
+.bc-stage .toy-machine {display:grid;place-items:center;width:100%}
+.bc-stage .toy-machine svg {width:100%;max-width:184px;height:auto;shape-rendering:geometricPrecision;filter:drop-shadow(0 4px 0 #30262b28)}
+.bc-stage .toy-machine .toy-knob {transform-origin:61px 141px}
+.bc-stage .toy-machine.is-turning .toy-knob {animation:toy-spin .46s ease-out}
+.bc-stage .toy-machine.is-turning .toy-balls {animation:toy-hop .22s ease-out 2}
+@keyframes toy-spin {to{transform:rotate(360deg)}}
+@keyframes toy-hop {50%{transform:translateY(-9px)}}
+.bc-stage .toy-result,.bc-stage .bc-found {display:grid;justify-items:center;align-items:center;gap:15px;line-height:1.65;text-align:center}
+.bc-stage .toy-result strong {font-size:22px}
+.bc-stage .toy-result span {font-size:15px}
+.bc-stage .toy-foot {display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:16px;font-size:15px}
+.bc-stage .bc-windows .toy-foot [data-spin] {background:var(--ink);color:var(--paper);padding-inline:22px;border:2px solid var(--paper);outline:2px solid var(--ink);box-shadow:none;margin-right:3px}
+.bc-stage .bc-windows .toy-foot [data-spin]:focus-visible{outline-color:var(--blush)}
+.bc-stage .toy-edit {text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:5px}
+.bc-stage .toy-stamp,.bc-stage .toy-missing {width:100%;min-width:0;aspect-ratio:1.06;display:grid;align-content:center;justify-items:center;font-size:14px;white-space:nowrap}
+.bc-stage .toy-stamp {
+  --cut:radial-gradient(circle at 4px 4px,transparent 2px,#000 2.5px) -4px -4px/8px 8px;
+  position:relative;isolation:isolate;font-weight:600;color:#352734;background:#e9d6b4;
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat,var(--cut);
+  mask:linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat,var(--cut);
+}
+.bc-stage .toy-stamp:before {content:"";position:absolute;inset:6px;border:1px solid #947759;background:#fff6df;z-index:-1}
+.bc-stage .toy-stamp:focus-visible:before,.bc-stage .toy-stamp:hover:before {border:2px solid #b54432;background:#ffe5bd}
+.bc-stage .toy-stamp canvas,.bc-stage .toy-cards canvas {width:85%;height:auto;image-rendering:pixelated}
+.bc-stage .toy-result .toy-stamp,.bc-stage .bc-found .toy-stamp {max-width:151px;transform:rotate(4deg);font-size:16px;animation:toy-reveal .22s ease-out}
+@keyframes toy-reveal {from{opacity:0;transform:rotate(-8deg) scale(.8)}}
+.bc-stage .toy-album,.bc-stage .toy-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bc-stage .toy-missing {border:1px dashed currentColor;font-weight:500}
+.bc-stage .toy-album+p {margin-top:16px;text-align:center}
+.bc-stage .toy-cards {max-width:422px;margin:16px auto}
+.bc-stage .toy-cards button {
+  display:grid;place-items:center;aspect-ratio:1.18;position:relative;background:var(--ink);color:var(--paper);
+  border:2px solid var(--ink);border-radius:4px;box-shadow:1px 2px var(--ink),inset 0 0 0 2px var(--paper);
+}
+.bc-stage .toy-cards svg {width:32%;aspect-ratio:1;height:auto}
+.bc-stage .toy-cards [data-up] {background:#fff5df}
+.bc-stage .toy-cards button:disabled {background:#d9ebcf;box-shadow:none;border-color:#548368;opacity:1;cursor:default}
+.bc-stage .toy-prize {font-size:14px;min-height:37px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+@media (hover:hover) {
+  .bc-stage .toy-cards button:not([data-up]):hover,.bc-stage .toy-machine:hover {transform:translateY(-2px)}
+  .bc-stage .toy-tabs [aria-pressed="false"]:hover {background:color-mix(in srgb,var(--ink) 10%,var(--paper))}
+}
+@media (max-width:540px) {
+  .bc-stage .bc-windows [data-id="toys"] .bc-page {padding:14px 12px}
+  .bc-stage .bc-windows .bc-page .bc-toys {font-size:14px}
+  .bc-stage .toy-tabs {margin-bottom:12px}
+  .bc-stage .toy-tabs button {min-height:42px}
+  .bc-stage .toy-tabs small {font-size:12px}
+  .bc-stage .toy-vendor {padding:8px 3px;min-height:188px}
+  .bc-stage .toy-result {gap:9px}
+  .bc-stage .toy-result strong {font-size:17px}
+  .bc-stage .toy-result span,.bc-stage .toy-foot {font-size:13px}
+  .bc-stage .toy-result .toy-stamp {max-width:112px;font-size:14px}
+  .bc-stage .toy-album {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bc-stage .toy-album .toy-stamp,.bc-stage .toy-missing {font-size:12px;aspect-ratio:.95}
+  .bc-stage .toy-cards {gap:7px}
+  .bc-stage .toy-cards button {aspect-ratio:.94}
+  .bc-stage .bc-windows .toy-foot [data-spin] {padding-inline:16px}
+}

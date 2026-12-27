@@ -1,0 +1,144 @@
+---
+import { profileConfig } from "@/config";
+import { getSortedPosts } from "@utils/content-utils";
+const { avatar } = Astro.props;
+const posts = (await getSortedPosts()).filter(p => !p.data.draft);
+const count = (await Promise.all(posts.map(async post =>
+  Number((await post.render()).remarkPluginFrontmatter.words || 0)
+))).reduce((sum, n) => sum + n, 0);
+const letters = [
+  ["最终版_真的最终版.txt", "本来只想换一下博客的背景色。回过神来，我已经在给一台虚拟电脑做废纸篓了。"],
+  ["维护通知（未发送）", "今晚只改一条路由，不会影响正常上网。", "补记：这条通知没发出去。"],
+  ["猫窝值班记录", "00:12　网络正常。", "00:13　猫踩了一下回车。", "00:14　正在排查。"],
+];
+---
+<template data-doc="me" data-title="读我.txt">
+  <div class="bc-hello">
+    <button type="button" data-open="portrait" class="bc-photo" aria-label="打开 BiancoCat 的名片">
+      <img src={avatar} alt={profileConfig.name} width="104" height="104" />
+    </button>
+    <div><h2>嗨，我是 {profileConfig.name}。</h2><p class="bc-sub">{profileConfig.bio}</p></div>
+  </div>
+  <p>我喜欢折腾家里的网络，也喜欢在网页里藏些小机关。这台电脑借你玩一会儿。要是猫醒了，记得替我摸摸它。</p>
+  <p>我的抽屉里有台小小的扭蛋机，还有两枚邮票藏在别的地方。你能找齐吗？</p>
+  <div class="bc-sign"><em>Bianco</em><button class="bc-action" data-open="toys">打开玩具箱 →</button></div>
+</template>
+<template data-doc="portrait" data-title="BiancoCat.pic">
+  <figure class="bc-id">
+    <div class="bc-perf"><img src={avatar} width="280" height="280" alt="眨眼的白发猫耳头像" /></div>
+    <figcaption><h2>{profileConfig.name}</h2>{profileConfig.bio}</figcaption>
+  </figure>
+  <div class="bc-sign"><button class="bc-action" data-open="me">读我.txt</button><button class="bc-action" data-open="book">通讯录 →</button></div>
+</template>
+<template data-doc="site" data-title="关于本站">
+  <div class="bc-hello"><svg aria-hidden="true"><use href="#bc-kitty" /></svg><h2>欢迎来 Bianco 的猫窝</h2></div>
+  <p>这里是我在互联网上留给自己的一小块地方。平时拿它记录折腾家庭网络和服务器的日常，偶尔也悄悄塞点小玩具。</p>
+  <p>这个博客用 Astro 搭建。我把 <a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener">Fuwari</a> 改成了你看到的「猫窝来信」，还给它添了一台老电脑。</p>
+  <div class="bc-sign"><button class="bc-action" data-open="system">关于本机</button><button class="bc-action" data-open="paint">画一枚邮票 →</button></div>
+</template>
+<template data-doc="system" data-title="关于本机">
+  <div class="bc-hello"><button data-cmd="pet" aria-label="摸摸猫咪"><svg><use href="#bc-kitty" /></svg></button><div><h2>Bianco Classic</h2><p class="bc-sub">猫窝系统　1.0　·　BiancoCat</p></div></div>
+  <dl class="bc-stats">
+    <div><dt>运行时间</dt><dd><span data-days></span> 天</dd></div>
+    <div><dt>公开文章</dt><dd>{posts.length} 篇</dd></div>
+    <div><dt>累计字数</dt><dd>{count.toLocaleString('zh-CN')} 字</dd></div>
+    <div><dt>技术栈</dt><dd>Astro · Svelte · Tailwind CSS</dd></div>
+  </dl>
+  <p class="bc-sub" data-purr aria-live="polite">从 2025 年 3 月 26 日开始运行。猫咪负责值班。</p>
+  <div class="bc-sign"><a href="https://github.com/BiancoCat/Blog" target="_blank" rel="noopener">博客源码 ↗</a><button class="bc-action" data-open="secret">读取软盘</button></div>
+</template>
+
+<template data-doc="book" data-title="通讯录">
+  <h2>在这些地方也能找到我</h2>
+  <div class="bc-items">
+    {profileConfig.links.map(item=><a href={item.url} target="_blank" rel="me noopener">
+      <svg><use href="#bc-book" /></svg>{item.name}<span>↗</span>
+    </a>)}
+  </div>
+  <button class="bc-action" data-open="portrait">查看个人名片</button>
+</template>
+<template data-doc="secret" data-title="软盘 A · 隐藏邮票"><div class="bc-found"></div></template>
+<template data-doc="toys" data-title="Bianco 的玩具箱">
+  <div class="bc-toys">
+    <div class="toy-tabs" aria-label="挑一个玩具">
+      <button data-tab="spin" aria-pressed="true">扭蛋机</button>
+      <button data-tab="pairs" aria-pressed="false">翻翻乐</button>
+      <button data-tab="album" aria-pressed="false">集邮册 <small data-count></small></button>
+    </div>
+    <section data-panel="spin">
+      <div class="toy-vendor">
+        <button class="toy-machine" aria-label="转动猫爪扭蛋机">
+          <svg viewBox="0 0 160 184" aria-hidden="true">
+            <defs>
+              <g id="bc-ball" stroke="#271f21" stroke-width="2.3">
+                <circle r="16" fill="currentColor"/><path d="M-16 0a16 16 0 0 0 32 0Z" fill="#fff6de"/>
+                <path d="M-9-6l4-4" stroke="#fff6de" stroke-width="4"/>
+              </g>
+            </defs>
+            <g stroke="#30262b" stroke-width="3" stroke-linejoin="round">
+              <path d="M34 42V9Q34 4 38 7L61 25H99L122 7Q126 4 126 9V42" fill="#dd6059"/>
+              <rect x="19" y="23" width="122" height="95" rx="36" fill="#cee4e4"/>
+              <g class="toy-balls">
+                <use href="#bc-ball" x="47" y="70" color="#ee8a79" transform="rotate(15 47 70)"/>
+                <use href="#bc-ball" x="78" y="57" color="#eeba53" transform="rotate(-27 78 57)"/>
+                <use href="#bc-ball" x="113" y="66" color="#76ac93" transform="rotate(29 113 66)"/>
+                <use href="#bc-ball" x="43" y="98" color="#87a6d4" transform="rotate(-20 43 98)"/>
+                <use href="#bc-ball" x="74" y="88" color="#dd6060" transform="rotate(15 74 88)"/>
+                <use href="#bc-ball" x="104" y="96" color="#efb94b" transform="rotate(-29 104 96)"/>
+              </g>
+              <path d="M28 61Q28 40 45 35" stroke="#fffefa" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <rect x="53" y="14" width="54" height="19" rx="7" fill="#d85b57"/>
+              <path d="M63 22h34" stroke="#fca297" stroke-width="4"/>
+              <rect x="23" y="107" width="114" height="66" rx="9" fill="#dd635b"/>
+              <path d="M31 117h98" stroke="#fda598" stroke-width="4"/>
+              <path d="M95 158v-16q0-12 12-12h5q12 0 12 12v16Z" fill="#523539"/>
+              <g class="toy-knob">
+                <circle cx="61" cy="141" r="20" fill="#ffe6b9"/>
+                <rect x="56" y="127" width="10" height="28" rx="5" fill="#edb455" transform="rotate(35 61 141)"/>
+              </g>
+              <rect x="14" y="167" width="132" height="10" rx="4" fill="#b84647"/>
+            </g>
+          </svg>
+        </button>
+        <div class="toy-result" aria-live="polite"></div>
+      </div>
+      <div class="toy-foot"><span data-stock></span><button class="bc-action" data-spin>转一颗</button></div>
+    </section>
+    <section data-panel="pairs" hidden>
+      <div class="toy-foot"><span data-pair-score aria-live="polite"></span><button class="bc-action" data-reset>重新洗牌</button></div>
+      <div class="toy-cards"></div>
+      <div class="toy-prize" aria-live="polite"></div>
+    </section>
+    <section data-panel="album" hidden>
+      <div class="toy-album"></div>
+      <p class="bc-sub" data-album-hint></p>
+    </section>
+  </div>
+</template>
+<template data-doc="trash" data-title="废纸篓">
+  <div data-scraps>
+    <h2>没寄出去的碎碎念</h2>
+    {letters.map(([title,...paragraphs])=><details>
+      <summary>{title}</summary>{paragraphs.map(p=><p>{p}</p>)}
+    </details>)}
+    <button class="bc-action" data-cmd="empty">清空废纸篓</button>
+  </div>
+  <div data-box hidden>
+    <svg class="bc-bigcat"><use href="#bc-night"/></svg>
+    <h2>纸篓空了，猫住进去了。</h2><p>嘘，等它睡醒再放回去。</p>
+    <button class="bc-action" data-cmd="restore">轻轻放回纸团</button>
+  </div>
+</template>
+<template data-doc="paint" data-title="像素邮票工坊">
+  <p class="bc-sub">在方格里画一枚邮票，寄给未来的自己。</p>
+  <div class="bc-stamp"><canvas width="24" height="16" aria-label="24 × 16 像素画板，方向键移动，空格上色" tabindex="0"></canvas></div>
+  <div class="bc-tools">
+    {["墨黑","朱红","杏黄","松绿","海蓝","橡皮"].map((name,i)=>
+      <button data-paint={i} aria-label={name} title={name} aria-pressed={i===0}><i></i></button>)}
+  </div>
+  <div class="bc-tools">
+    <button class="bc-action" data-cmd="undo">撤销</button>
+    <button class="bc-action" data-cmd="clear">清空</button>
+    <button class="bc-action" data-cmd="save">保存邮票</button>
+  </div>
+</template>
