@@ -1,6 +1,7 @@
 ---
 import { imageSource } from "@utils/image-source";
 import { archivedUrl } from "@utils/image-archive";
+import type { thumbnailAttrs } from "@utils/home-cover";
 
 interface Props {
 	id?: string;
@@ -9,14 +10,16 @@ interface Props {
 	alt?: string;
 	position?: string;
 	basePath?: string;
+	thumbnail?: ReturnType<typeof thumbnailAttrs>;
+	loading?: "eager" | "lazy";
 }
 
 import { Image } from "astro:assets";
 
-const { id, src, alt, position = "center", basePath = "/" } = Astro.props;
+const { id, src, alt, position = "center", basePath = "/", thumbnail, loading } = Astro.props;
 const className = Astro.props.class;
 
-const img = await imageSource(src, basePath);
+const img = thumbnail?.src ?? await imageSource(src, basePath);
 
 const imageClass = "w-full h-full object-cover";
 const imageStyle = `object-position: ${position}`;
@@ -24,6 +27,7 @@ const imageStyle = `object-position: ${position}`;
 <div id={id} class:list={[className, 'overflow-hidden relative']}>
     <div class="transition absolute inset-0 dark:bg-black/10 bg-opacity-50 pointer-events-none"></div>
     {typeof img === "string"
-        ? <img src={img} data-backup={archivedUrl(img)} alt={alt || ""} class={imageClass} style={imageStyle}/>
-        : <Image src={img} alt={alt || ""} class={imageClass} style={imageStyle}/>}
+        ? <img src={img} srcset={thumbnail?.srcset} sizes={thumbnail?.sizes} width={thumbnail?.width} height={thumbnail?.height}
+               loading={loading} decoding={thumbnail ? "async" : undefined} data-backup={archivedUrl(img)} alt={alt || ""} class={imageClass} style={imageStyle}/>
+        : <Image src={img} loading={loading} alt={alt || ""} class={imageClass} style={imageStyle}/>}
 </div>

@@ -6,6 +6,7 @@ import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import { getDir } from "../utils/url-utils";
+import { homeCover, thumbnailAttrs } from "../utils/home-cover";
 import ImageWrapper from "./misc/ImageWrapper.astro";
 import PostMetadata from "./PostMeta.astro";
 
@@ -18,7 +19,7 @@ interface Props {
 	updated?: Date;
 	tags: string[];
 	category: string | null;
-	image: string;
+	first: boolean;
 	description: string;
 	draft: boolean;
 	style: string;
@@ -31,13 +32,14 @@ const {
 	updated,
 	tags,
 	category,
-	image,
+	first,
 	description,
 	style,
 } = Astro.props;
 const className = Astro.props.class;
 
-const hasCover = image !== undefined && image !== null && image !== "";
+const { image, thumbs } = await homeCover(entry);
+const hasCover = Boolean(image);
 
 const isLetter = siteConfig.theme === "letter";
 const coverWidth = "40%";
@@ -97,7 +99,8 @@ const summary = isLetter && excerpt.startsWith(title)
                       class="transition opacity-0 group-hover:opacity-100 scale-50 group-hover:scale-100 text-white text-5xl" />
             </div>
         </>}
-        <ImageWrapper src={image} basePath={path.join("content/posts/", getDir(entry.id))} alt="Cover Image of the Post"
+        <ImageWrapper src={image} thumbnail={thumbnailAttrs(thumbs)} loading={first ? "eager" : "lazy"}
+                  basePath={path.join("content/posts/", getDir(entry.id))} alt="Cover Image of the Post"
                   class={isLetter ? "stamp-photo" : "w-full h-full"}>
         </ImageWrapper>
         {isLetter && (

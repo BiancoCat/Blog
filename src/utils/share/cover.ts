@@ -1,15 +1,14 @@
 import type { CollectionEntry } from "astro:content";
 import { readFile } from "node:fs/promises";
-import path from "node:path";
 import sharp from "sharp";
 import { siteConfig } from "../../config";
-import { archivedFile } from "../image-archive";
+import { localCoverFile } from "../cover-file";
 import mail from "./mail.svg.txt?raw";
 
 async function coverBytes({ id, data: { image } }: CollectionEntry<"posts">) {
+	const file = localCoverFile(id, image);
+	if (file) return readFile(file);
 	if (/^(https?:)?\/\//i.test(image)) {
-		const backup = archivedFile(image);
-		if (backup) return readFile(backup);
 		const source = new URL(image, "https://localhost");
 		if (
 			source.protocol !== "https:" ||
@@ -30,18 +29,7 @@ async function coverBytes({ id, data: { image } }: CollectionEntry<"posts">) {
 		}
 		return Buffer.concat(chunks);
 	}
-	const root = path.resolve(
-		image.startsWith("/") ? "public" : "src/content/posts",
-	);
-	const file = image.startsWith("/")
-		? path.resolve(root, `.${image}`)
-		: path.resolve(root, path.dirname(id), image);
-	if (
-		!file.startsWith(root + path.sep) ||
-		!/\.(png|jpe?g|gif|webp|avif|svg|tiff?)$/i.test(file)
-	)
-		throw new Error("invalid local cover path");
-	return readFile(file);
+	throw new Error("invalid local cover path");
 }
 
 export async function stampArt(post: CollectionEntry<"posts">) {

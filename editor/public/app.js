@@ -626,7 +626,7 @@ function draw() {
 	if (drawer === "properties") {
 		d.innerHTML =
 			header("文章属性") +
-			`<div class="fields"><label>文章封面${p.cover.trim() ? "" : " · 自动插图 " + String(coverNumber(p)).padStart(2, "0")}</label>
+			`<div class="fields"><label>${p.cover.trim() ? "文章封面" : "首页插图 " + String(coverNumber(p)).padStart(2, "0")}</label>
       <button class="cover" data-act="cover">${stamp(p)}<span>${ico("ImagePlus", 16)} 更换图片</span></button>
       <div class="linebuttons">${btn("chooseCover", null, "从正文选择")}${btn("coverURL", null, "外链")}${p.cover ? btn("noCover", null, "恢复插图") : ""}</div><label>文章摘要<textarea data-field="desc" rows="4" placeholder="写一段简单的摘要…">${esc(p.desc)}</textarea></label>
       ${btn("excerpt", null, "从正文提取", "textlink")}

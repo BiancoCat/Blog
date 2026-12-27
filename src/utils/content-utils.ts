@@ -2,7 +2,6 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
-import { postCover } from "./illustrations.mjs";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
@@ -10,11 +9,7 @@ async function getRawSortedPosts() {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
 
-	// Resolve once for the index, article, structured metadata and share card.
-	const sorted = allBlogPosts.map((post) => ({
-		...post,
-		data: { ...post.data, image: postCover(post.id, post.data) },
-	})).sort((a, b) => {
+	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = new Date(a.data.published);
 		const dateB = new Date(b.data.published);
 		return dateA > dateB ? -1 : 1;

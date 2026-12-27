@@ -10,7 +10,7 @@ const interval = 50;
 ---
 <!-- <div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4"> -->
 <div class="post-list transition flex flex-col rounded-[var(--radius-large)] bg-transparent gap-4 mb-4">
-   {page.data.map((entry: CollectionEntry<"posts">) => (
+   {page.data.map((entry: CollectionEntry<"posts">, index: number) => (
         <PostCard
                 entry={entry}
                 title={entry.data.title}
@@ -19,7 +19,7 @@ const interval = 50;
                 published={entry.data.published}
                 updated={entry.data.updated}
                 url={getPostUrlBySlug(entry.slug)}
-                image={entry.data.image}
+                first={index === 0}
                 description={entry.data.description}
                 draft={entry.data.draft}
                 class:list="onload-animation"

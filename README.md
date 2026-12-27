@@ -85,7 +85,9 @@ lang: jp      # 仅当文章语言与 `config.ts` 中的网站语言不同时需
 
 ## 默认封面
 
-未设置 `image` 时，首页、文章页和分享卡片使用同一幅[本地插图](./public/illustrations/)。编辑器和 `pnpm new-post` 创建文章时会随机选一幅，将编号写入 `autoCover`，例如 `autoCover: 7` 对应 `07.webp`。设置 `image` 后优先显示指定封面，清空后恢复原插图。
+未设置 `image` 时，只有首页和分页列表会使用[本地插图](./public/illustrations/)，文章页直接显示正文。编辑器和 `pnpm new-post` 创建文章时会随机选一幅，将编号写入 `autoCover`，例如 `autoCover: 7` 对应 `07.webp`。设置 `image` 后优先显示指定封面，清空后首页恢复原插图。
+
+构建时从本地插图、文章图片和已归档的外链原图生成 WebP 缩略图，输出到 `dist/thumbnails/`。猫窝来信主题的邮票提供 208 和 352 像素两档宽度，较小的图保留原生清晰度。浏览器根据屏幕选择合适的尺寸。还没归档的外链、动画和 SVG 沿用原图。
 
 手写 Markdown 时也可以指定 1 至 25 的整数编号。两个字段都留空时，站点按文章文件路径稳定选图，不会在构建时改写源文件。手动移动这类文章前可先填写 `autoCover` 固定编号。
 
@@ -93,7 +95,7 @@ lang: jp      # 仅当文章语言与 `config.ts` 中的网站语言不同时需
 
 运行 `pnpm build` 时，每篇公开文章都会在 `dist/share/` 生成一张 1200 × 630 的 PNG，自动用于 Open Graph 和 Twitter 分享。搜索摘要优先使用 `description`，留空时从正文提取。
 
-卡片使用文章标题、分类、第一个标签和发布日期。右侧邮票使用文章封面，读取失败时使用猫咪信封插画。远程封面需使用 HTTPS，并在 [src/config.ts](./src/config.ts) 的 `siteConfig.seo.shareImageHosts` 中列出图片域名。
+卡片使用文章标题、分类、第一个标签和发布日期。右侧邮票只使用手动设置的 `image`。没有封面或读取失败时，统一使用[猫咪信封插画](./src/utils/share/mail.svg.txt)。远程封面需使用 HTTPS，并在 [src/config.ts](./src/config.ts) 的 `siteConfig.seo.shareImageHosts` 中列出图片域名。
 
 如需单独调整邮票里的构图，可以在文章头部添加 `shareCrop: { zoom: 1.55, y: 0.85 }`。`zoom` 为放大倍数（1 到 3），`y` 控制放大后取景的位置（0 靠上，0.5 居中，1 靠下）。这不会改变首页或正文封面。
 
