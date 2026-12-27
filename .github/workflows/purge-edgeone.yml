@@ -4,27 +4,66 @@ on:
   check_run:
     types: [completed]
 
+permissions:
+  contents: read
+
 jobs:
   purge:
     if: >-
+      github.event.check_run.app.id == 85455 &&
       github.event.check_run.name == 'Workers Builds: blog' &&
       github.event.check_run.conclusion == 'success' &&
       github.event.check_run.check_suite.head_branch == 'main'
     runs-on: ubuntu-latest
+    concurrency: edgeone-blog-production
+    timeout-minutes: 10
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+          fetch-depth: 2
+
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: previous.json
+          key: edgeone-blog-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: edgeone-blog-v1-
+
+      - name: Compare the published Workers build with the last successful purge
+        env:
+          DEPLOY_SHA: ${{ github.event.check_run.head_sha }}
+          EDGEONE_DOMAIN: ${{ vars.EDGEONE_DOMAIN }}
+        run: |
+          curl -fsS --retry 4 --retry-all-errors --max-time 30 \
+            "https://kbxx.cc/_deploy/$DEPLOY_SHA.json" -o current.json
+          migrate=()
+          if ! git diff --quiet HEAD^ HEAD -- public/_headers; then
+            migrate+=(--migrate-bundles)
+          fi
+          node scripts/edgeone.mjs plan "${migrate[@]}"
+          echo "count=$(jq length targets.json)" >> "$GITHUB_ENV"
+
       - name: Install tccli
+        if: env.count != '0'
         run: pip install tccli
 
-      - name: Purge EdgeOne Cache
+      - name: Purge changed URLs in batches of up to 500
+        if: env.count != '0'
         env:
           TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
           TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
           TENCENTCLOUD_REGION: ap-guangzhou
           EDGEONE_ZONE_ID: ${{ vars.EDGEONE_ZONE_ID }}
-          EDGEONE_DOMAIN: ${{ vars.EDGEONE_DOMAIN }}
         run: |
-          tccli teo CreatePurgeTask \
-            --ZoneId "$EDGEONE_ZONE_ID" \
-            --Type "purge_host" \
-            --Method "invalidate" \
-            --Targets "[\"$EDGEONE_DOMAIN\"]"
+          for ((i=0; i<count; i+=500)); do
+            targets=$(jq -c ".[$i:$((i+500))]" targets.json)
+            tccli teo CreatePurgeTask --ZoneId "$EDGEONE_ZONE_ID" \
+              --Type purge_url --Targets "$targets"
+          done
+
+      - run: cp current.json previous.json
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: previous.json
+          key: edgeone-blog-v1-${{ github.run_id }}-${{ github.run_attempt }}

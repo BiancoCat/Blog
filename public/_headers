@@ -1,0 +1,31 @@
+# Astro versions these URLs whenever their contents change.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The browser revalidates HTML. Shared caches can reuse it until deployment.
+/
+  Cache-Control: public, max-age=0, s-maxage=86400, must-revalidate
+/:section/
+  Cache-Control: public, max-age=0, s-maxage=86400, must-revalidate
+/posts/*
+  Cache-Control: public, max-age=0, s-maxage=604800, must-revalidate
+
+/image-backup/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+/favicon/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+/share/*
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+
+/*.xml
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate
+/image-fallback.js
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate
+/pagefind/*
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate
+
+/_deploy/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
