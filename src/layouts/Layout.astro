@@ -228,6 +228,7 @@ import {
 } from 'overlayscrollbars';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import {isHomePath} from "../utils/url-utils";
+import { setupPageTransitions } from "../utils/page-transition";
 import {
 	BANNER_HEIGHT,
 	BANNER_HEIGHT_HOME,
@@ -398,19 +399,11 @@ function init() {
 init();
 
 const setup = () => {
-	// TODO: temp solution to change the height of the banner
-/*
-	window.swup.hooks.on('animation:out:start', () => {
-		const path = window.location.pathname
-		const body = document.querySelector('body')
-		if (path[path.length - 1] === '/' && !body.classList.contains('is-home')) {
-			body.classList.add('is-home')
-		} else if (path[path.length - 1] !== '/' && body.classList.contains('is-home')) {
-			body.classList.remove('is-home')
-		}
-	})
-*/
-	window.swup.hooks.on('link:click', () => {
+	const swup = window.swup
+	if (!swup) return
+
+	setupPageTransitions(swup)
+	swup.hooks.on('link:click', () => {
 		// Remove the delay for the first time page load
 		document.documentElement.style.setProperty('--content-delay', '0ms')
 
@@ -427,12 +420,12 @@ const setup = () => {
 			navbar.classList.add('navbar-hidden')
 		}
 	})
-	window.swup.hooks.on('content:replace', (visit: {to: {url: string}}) => {
+	swup.hooks.on('content:replace', (visit) => {
 		// Keep the header and sidebar in place until the outgoing cards have faded.
 		document.body.classList.toggle('lg:is-home', isHomePath(visit.to.url))
 		initCustomScrollbar()
 	})
-	window.swup.hooks.on('visit:start', () => {
+	swup.hooks.before('content:replace', () => {
 		// increase the page height during page transition to prevent the scrolling animation from jumping
 		const heightExtend = document.getElementById('page-height-extend')
 		if (heightExtend) {
@@ -445,7 +438,7 @@ const setup = () => {
 			toc.classList.add('toc-not-ready')
 		}
 	});
-	window.swup.hooks.on('visit:end', (_visit: {to: {url: string}}) => {
+	swup.hooks.on('visit:end', () => {
 		setTimeout(() => {
 			const heightExtend = document.getElementById('page-height-extend')
 			if (heightExtend) {
@@ -558,14 +551,17 @@ function createPhotoSwipe() {
 }
 
 const setup = () => {
+	const swup = window.swup
+	if (!swup) return
+
 	if (!lightbox) {
 		createPhotoSwipe()
 	}
-	window.swup.hooks.on("page:view", () => {
+	swup.hooks.on("page:view", () => {
 		createPhotoSwipe()
 	})
 
-	window.swup.hooks.on(
+	swup.hooks.on(
 		"content:replace",
 		() => {
 			lightbox?.destroy?.()

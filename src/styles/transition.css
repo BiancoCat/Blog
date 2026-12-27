@@ -3,10 +3,10 @@ html.is-changing .transition-swup-fade {
     @apply transition-all duration-200
 }
 html.is-animating .transition-swup-fade {
-    @apply opacity-0 translate-y-4
+    @apply opacity-0
 }
-html.is-leaving body.lg\:is-home #swup-container {
-    transform: none;
+html.is-animating.is-rendering .transition-swup-fade {
+    @apply translate-y-4
 }
 
 /* Fade-in animations for components */
