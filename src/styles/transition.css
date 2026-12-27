@@ -5,6 +5,9 @@ html.is-changing .transition-swup-fade {
 html.is-animating .transition-swup-fade {
     @apply opacity-0 translate-y-4
 }
+html.is-leaving body.lg\:is-home #swup-container {
+    transform: none;
+}
 
 /* Fade-in animations for components */
 @keyframes fade-in-up {
