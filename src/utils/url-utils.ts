@@ -1,6 +1,10 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 
+export function canonicalUrl(page: URL, site?: URL) {
+	return new URL(page.pathname, site ?? page).href;
+}
+
 // 主页及其分页（/、/2/、/3/ …）都算作“主页”
 export function isHomePath(path: string) {
 	let pathname = path.replace(/[?#].*$/, "");

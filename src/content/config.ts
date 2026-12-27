@@ -8,6 +8,10 @@ const postsCollection = defineCollection({
 		draft: z.boolean().optional().default(false),
 		description: z.string().optional().default(""),
 		image: z.string().optional().default(""),
+		shareCrop: z.object({
+			zoom: z.number().min(1).max(3).default(1),
+			y: z.number().min(0).max(1).default(0.5),
+		}).optional(),
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
 		lang: z.string().optional().default(""),

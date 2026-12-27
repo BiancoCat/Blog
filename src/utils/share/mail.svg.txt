@@ -1,0 +1,17 @@
+<g transform="translate(20 20)">
+ <rect width="343" height="257" fill="#c9e5ec"/>
+ <path d="M0 201Q62 129 156 197T343 179V270H0Z" fill="#a4d1e0"/>
+ <g transform="translate(167 137) rotate(-8)">
+  <rect x="-103" y="-43" width="206" height="125" rx="7" fill="#894e45" opacity=".18" filter="url(#shadow)"/>
+  <path d="M-103-44L-10-112Q0-120 10-112L103-44V70H-103Z" fill="#d86660" stroke="#b24b49" stroke-width="3"/>
+  <use xlink:href="#letter-cat" transform="translate(0 -27) rotate(6) scale(.94)"/>
+  <path d="M-103-44L0 19L103-44V76H-103Z" fill="#ffaca0" stroke="#bf5550" stroke-width="2"/>
+  <path d="M-103 76L-4 2Q0-1 4 2L103 76Z" fill="#ff897d" stroke="#ca635d" stroke-width="2"/>
+  <rect x="-99" y="66" width="198" height="7" fill="url(#stripe)"/>
+  <path d="M0 39C-65-1-17-23 0-3C17-23 65-1 0 39Z" fill="#ed4a51" stroke="#fff8e7" stroke-width="4"/>
+  <use xlink:href="#letter-paw" color="#fff4df" transform="translate(0 10) scale(.51)"/>
+ </g>
+ <use xlink:href="#letter-star" transform="translate(43 56) rotate(-15) scale(.55)"/>
+ <use xlink:href="#letter-star" transform="translate(298 179) rotate(16) scale(.66)"/>
+ <path d="M274 74v26m-13-13h26M45 148v20m-10-10h20" stroke="white" stroke-width="5" stroke-linecap="round"/>
+</g>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+ <defs>
+  <radialGradient id="paper" cx=".45" cy=".4" r=".74"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#fff0d6"/></radialGradient>
+  <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#ffe4b4"/><stop offset=".52" stop-color="#fffbea"/><stop offset="1" stop-color="#ffdeb6"/></linearGradient>
+  <pattern id="graph" width="34" height="34" x="5" y="9" patternUnits="userSpaceOnUse"><path d="M0 34V0H34" stroke="#cc8a4e" stroke-opacity=".16" stroke-width="2" fill="none"/></pattern>
+  <linearGradient id="shade" x2="0" y2="1">
+   <stop stop-color="#0c172a" stop-opacity=".25"/><stop offset=".22" stop-color="#0c172a" stop-opacity="0"/>
+   <stop offset=".65" stop-color="#061423" stop-opacity="0"/><stop offset=".78" stop-color="#061423" stop-opacity=".98"/><stop offset="1" stop-color="#0d1c2c"/>
+  </linearGradient>
+  <pattern id="stripe" width="164" height="11" patternUnits="userSpaceOnUse">
+    <rect width="164" height="11" fill="#fffbef"/>
+    <path d="M28 11L36 0H84L76 11Z" fill="#e97561"/><path d="M110 11L118 0H166L158 11Z" fill="#6796b9"/>
+  </pattern>
+  <filter id="shadow" x="-25%" y="-30%" width="155%" height="170%"><feGaussianBlur stdDeviation="6"/></filter>
+  <!-- Sticker artwork from the Letter header. -->
+  <g id="letter-cat"><path d="M-60-18L-47-73Q-45-81-32-70L-8-52Q12-54 21-50L51-72Q57-76 60-65L65-9C79 61-77 68-60-18Z" fill="#fff" stroke="#fff" stroke-width="18"/>
+        <path d="M-60-18L-47-73Q-45-81-32-70L-8-52Q12-54 21-50L51-72Q57-76 60-65L65-9C79 61-77 68-60-18Z" stroke="#4b322e" fill="#fffaf0" stroke-width="5"/>
+        <path d="M-45-36L-41-59-22-46M33-41L51-57 52-34" fill="#f59088"/>
+        <g stroke="#492d25" stroke-linecap="round" stroke-width="5" fill="none"><path d="M-24-15v9M30-15v9M-9 1q5 11 12 2q6 8 13-2M-48-2l-23-3m24 13-24 6M53-2l23-4M53 8l21 6"/></g>
+        <g fill="#ff988a"><ellipse cx="-30" cy="6" rx="9" ry="6"/><ellipse cx="35" cy="6" rx="9" ry="6"/></g></g>
+  <g id="letter-paw" fill="currentColor">
+        <ellipse cx="-8" cy="-15" rx="5" ry="8" transform="rotate(-12 -8 -15)"/><ellipse cx="8" cy="-15" rx="5" ry="8" transform="rotate(12 8 -15)"/>
+        <ellipse cx="-20" cy="-3" rx="5" ry="7" transform="rotate(-28 -20 -3)"/><ellipse cx="20" cy="-3" rx="5" ry="7" transform="rotate(28 20 -3)"/>
+        <path d="M-14 6Q0-14 14 6C25 19 13 22 6 20Q0 18-6 20C-13 22-25 19-14 6"/>
+      </g>
+  <g id="letter-star"><path d="M-3-37Q1-45 5-36L15-13 38-10Q46-9 40-3L22 13 25 36Q26 43 19 39L0 28-22 39Q-29 42-27 34L-22 11-41-5Q-46-12-37-13L-13-15Z" stroke="white" stroke-width="9" stroke-linejoin="round" fill="#ffc73b"/></g>
+  <path id="stamp" fill-rule="evenodd" d="STAMP_PATH"/>
+  <clipPath id="photo"><rect x="20" y="20" width="343" height="257"/></clipPath>
+ </defs>
+ <rect width="1200" height="630" fill="url(#paper)"/>
+ <rect width="1200" height="630" fill="url(#graph)"/>
+ <rect width="1200" height="11" fill="url(#stripe)"/>
+ <rect width="1200" height="11" transform="translate(0 619)" fill="url(#stripe)"/>
+ <g transform="translate(105 93) rotate(-10) scale(.42)">
+   <use xlink:href="#letter-cat" y="8" opacity=".4" filter="url(#shadow)"/>
+   <use xlink:href="#letter-cat"/>
+ </g>
+ <g transform="translate(423 45)">
+  <path d="M3 64Q80 10 148 60C206 104 104 110 147 58S229 20 277 39" stroke="#648aa4" stroke-width="3" stroke-dasharray="7 8" fill="none"/>
+  <g transform="translate(292 38) rotate(2) scale(.54)" stroke-linejoin="round">
+   <path d="M-62-14L70-60 11 49-15 21-36 40-31 4Z" fill="#fff" stroke="#fff" stroke-width="15"/>
+   <path d="M-62-14L70-60 11 49-15 21-36 40-31 4Z" fill="#aedafe" stroke="#294966" stroke-width="4"/>
+   <path d="M-31 4L70-60-15 21-36 40Z" stroke="#294966" fill="#7daadd" stroke-width="4"/>
+  </g>
+ </g>
+ <g transform="translate(910.5 302.5) rotate(6) translate(-191.5 -148.5)">
+  <use xlink:href="#stamp" y="9" fill="#8b4c2c" opacity=".23" filter="url(#shadow)"/>
+  <use xlink:href="#stamp" y="4" fill="#cd955f" opacity=".55"/>
+  <use xlink:href="#stamp" fill="url(#rim)"/>
+  <rect x="14" y="14" width="355" height="269" fill="none" stroke="#d88967" stroke-width="2"/>
+  <g clip-path="url(#photo)" transform="translate(0 0)">PHOTO_ART</g>
+ </g>
+ <g transform="translate(1092 144) rotate(-13) scale(1.42)" opacity=".92" color="#c54335">
+  <g fill="none" stroke="currentColor" stroke-width="2.4">
+   <circle r="44" fill="#fff6de" fill-opacity=".78"/><circle r="38" stroke-dasharray="2 3"/>
+   <path d="M-38-9c-27-24-43 10-72-9M-38 2c-27-24-43 10-72-9M-38 13c-27-24-43 10-72-9"/>
+  </g>
+  <use xlink:href="#letter-paw" transform="translate(0 -8) scale(.72)"/>
+  SEAL_NAME
+ </g>
+ <g transform="translate(704 422) rotate(-13) scale(.68)">
+  <use xlink:href="#letter-star" y="5" opacity=".35" filter="url(#shadow)"/>
+  <use xlink:href="#letter-star"/>
+ </g>
+ <path d="M72 498H1128" stroke="#bc8966" stroke-opacity=".53" stroke-width="2" stroke-dasharray="6 5"/>
+ CARD_TEXT
+</svg>

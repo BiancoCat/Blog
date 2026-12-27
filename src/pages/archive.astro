@@ -9,7 +9,7 @@ import { siteConfig } from "../config";
 const sortedPostsList = await getSortedPostsList();
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
+<MainGridLayout title={i18n(I18nKey.archive)} description={`按时间浏览 ${siteConfig.title} 的 ${sortedPostsList.length} 篇文章，按分类或标签查找网络配置、虚拟化和 Linux 实践笔记。`}>
     {siteConfig.theme === "letter" && <h1 class="archive-heading">{i18n(I18nKey.archive)}</h1>}
     <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
 </MainGridLayout>

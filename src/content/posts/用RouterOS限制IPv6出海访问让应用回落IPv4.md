@@ -3,6 +3,7 @@ title: 用 RouterOS 限制 IPv6 出海访问 让海外应用回落 IPv4
 published: 2026-09-02
 description: ''
 image: 'https://picsur.kbxx.cc/i/7069d930-eabd-4ee5-b499-a2eccedc9dff.webp'
+shareCrop: { zoom: 1.55, y: 0.85 }
 tags: [RouterOS]
 category: '随记'
 draft: false 

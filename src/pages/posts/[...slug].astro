@@ -6,7 +6,9 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
-import { getDir } from "@utils/url-utils";
+import { canonicalUrl, getDir, url } from "@utils/url-utils";
+import { coverUrl } from "@utils/image-source";
+import { cardId } from "@utils/share/id";
 import { Icon } from "astro-icon/components";
 import { gitHubEditConfig, licenseConfig } from "src/config";
 import ImageWrapper from "../../components/misc/ImageWrapper.astro";
@@ -31,26 +33,47 @@ const repeatedTitle = siteConfig.theme === "letter" &&
 // entry.slug 会被小写化并去掉特殊字符，不能用来拼 GitHub 上的文件路径，这里用保留原始文件名的 entry.id
 const editPath = entry.id.split("/").map(encodeURIComponent).join("/");
 
-const jsonLd = {
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = canonicalUrl(Astro.url, site);
+const coverPath = path.join("content/posts/", getDir(entry.id));
+const image = await coverUrl(entry.data.image, coverPath, site);
+const socialImage = new URL(url(`/share/${cardId(entry)}.png`), site).href;
+const description = entry.data.description.trim() || remarkPluginFrontmatter.seoDescription
+	|| `${profileConfig.name} 的技术笔记《${entry.data.title}》`;
+const article = {
 	"@context": "https://schema.org",
 	"@type": "BlogPosting",
+	url: canonical,
+	mainEntityOfPage: canonical,
 	headline: entry.data.title,
-	description: entry.data.description || entry.data.title,
+	description,
+	image: image || socialImage,
 	keywords: entry.data.tags,
 	author: {
 		"@type": "Person",
 		name: profileConfig.name,
-		url: Astro.site,
+		url: new URL(url("/about/"), site).href,
 	},
 	datePublished: formatDateToYYYYMMDD(entry.data.published),
+	dateModified: entry.data.updated ? formatDateToYYYYMMDD(entry.data.updated) : undefined,
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
-	// TODO include cover image here
 };
+const breadcrumbs = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		{ "@type": "ListItem", position: 1, name: i18n(I18nKey.home), item: new URL(url("/"), site).href },
+		{ "@type": "ListItem", position: 2, name: i18n(I18nKey.archive), item: new URL(url("/archive/"), site).href },
+		{ "@type": "ListItem", position: 3, name: entry.data.title, item: canonical },
+	],
+};
+// Keep Markdown-derived text from terminating the inline script.
+const jsonLd = JSON.stringify([article, breadcrumbs]).replaceAll("<", "\\u003c");
 ---
-<MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+<MainGridLayout banner={entry.data.image} socialImage={socialImage} title={entry.data.title} description={description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
+    <script is:inline slot="head" type="application/ld+json" set:html={jsonLd}></script>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
             {}
@@ -130,7 +153,7 @@ const jsonLd = {
             <!-- always show cover as long as it has one -->
 
             {entry.data.image &&
-                <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
+                <ImageWrapper id="post-cover" src={entry.data.image} basePath={coverPath} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
 

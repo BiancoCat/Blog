@@ -5,6 +5,11 @@ export type SiteConfig = {
 	letterIntro: boolean;
 	title: string;
 	subtitle: string;
+	seo: {
+		homeTitle: string;
+		shareImageHosts: string[];
+		description: string;
+	};
 
 	lang:
 		| "en"
