@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
 import { getSortedPosts } from "@utils/content-utils";
 import { url } from "@utils/url-utils";
+import { archivedUrl } from "@utils/image-archive";
 import type { APIContext } from "astro";
 import MarkdownIt from "markdown-it";
 import sanitizeHtml from "sanitize-html";
@@ -34,6 +35,13 @@ export async function GET(context: APIContext) {
 				link: url(`/posts/${post.slug}/`),
 				content: sanitizeHtml(parser.render(cleanedContent), {
 					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
+					transformTags: {
+						img: (tagName, attribs) => {
+							const backup = archivedUrl(attribs.src || "");
+							if (backup) attribs.src = new URL(backup, context.site ?? context.url.origin).href;
+							return { tagName, attribs };
+						},
+					},
 					// 相对路径的图片在订阅源里无法解析，直接去掉，避免坏图
 					exclusiveFilter: (frame) =>
 						frame.tag === "img" &&

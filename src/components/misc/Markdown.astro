@@ -1,13 +1,16 @@
 ---
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+import { articleImages } from "@utils/image-archive";
 
 interface Props {
 	class: string;
+	postId?: string;
 }
 const className = Astro.props.class;
+const backups = Astro.props.postId && articleImages(Astro.props.postId);
 ---
-<div data-pagefind-body class={`prose dark:prose-invert prose-base !max-w-none custom-md ${className}`}>
+<div data-pagefind-body data-image-backups={backups ? JSON.stringify(backups) : undefined} class={`prose dark:prose-invert prose-base !max-w-none custom-md ${className}`}>
     <!--<div class="prose dark:prose-invert max-w-none custom-md">-->
     <!--<div class="max-w-none custom-md">-->
     <slot/>

@@ -3,10 +3,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { siteConfig } from "../../config";
+import { archivedFile } from "../image-archive";
 import mail from "./mail.svg.txt?raw";
 
 async function coverBytes({ id, data: { image } }: CollectionEntry<"posts">) {
 	if (/^(https?:)?\/\//i.test(image)) {
+		const backup = archivedFile(image);
+		if (backup) return readFile(backup);
 		const source = new URL(image, "https://localhost");
 		if (
 			source.protocol !== "https:" ||

@@ -157,7 +157,7 @@ const jsonLd = JSON.stringify([article, breadcrumbs]).replaceAll("<", "\\u003c")
             }
 
 
-            <Markdown class={`mb-6 markdown-content onload-animation ${repeatedTitle ? "repeated-title" : ""}`}>
+            <Markdown postId={entry.id} class={`mb-6 markdown-content onload-animation ${repeatedTitle ? "repeated-title" : ""}`}>
                 <Content />
             </Markdown>
 

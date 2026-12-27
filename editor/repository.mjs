@@ -2,12 +2,14 @@ import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 import path from "node:path";
 import fs from "node:fs";
-import { check, digest, prefix, imageExt, refs, atomic } from "./library.mjs";
+import { check, digest, prefix, imageExt, refs, atomic, inside, pictureRefs } from "./library.mjs";
+import { ImageArchive } from "./archive.mjs";
 const exec = promisify(execFile);
 
 export class Repository {
-	constructor(lib) {
+	constructor(lib, archive = new ImageArchive(lib)) {
 		this.lib = lib;
+		this.archive = archive;
 	}
 	async run(cmd, args, opts = {}) {
 		try {
@@ -148,8 +150,20 @@ export class Repository {
 					: await this.git("diff", "--no-ext-diff", "--no-textconv", "HEAD", "--", file);
 			files.push({ file, status: change.status, hash, diff });
 		}
+		for (const file of this.archive.files(disk)) {
+			const change = s.files.find((f) => f.file === file);
+			if (!change) continue;
+			const data = fs.readFileSync(inside(lib.root, file));
+			files.push({
+				file,
+				status: change.status,
+				hash: digest(data),
+				diff: imageExt.test(file) ? "归档图片 · " + data.length + " B" : data.toString("utf8"),
+			});
+		}
 		return {
 			files,
+			pictures: disk.trash ? 0 : pictureRefs(disk).length,
 			branch: s.branch,
 			head: s.head,
 			remoteHead: s.remoteHead,
@@ -170,6 +184,7 @@ export class Repository {
 		let next = original,
 			raw;
 		const intent = plan.files.filter((f) => f.status === "??").map((f) => f.file);
+		const rollback = [];
 		try {
 			if (original) {
 				lib.snapshot(original);
@@ -177,18 +192,31 @@ export class Repository {
 					raw = fs.readFileSync(lib.md(original.path), "utf8");
 					next = lib.save({ ...original, draft: false }, { auto: false });
 					if (!files.includes(prefix + original.path)) files.push(prefix + original.path);
+					const report = await this.archive.sync({ pid: next.id, rollback });
+					check(!report.errors.length, "发布前归档失败，已保留草稿。" + (report.errors[0]?.message || ""));
+					const resources = new Set(this.archive.files(next));
+					for (const item of (await this.plan(next)).files) {
+						if (resources.has(item.file)) {
+							files.push(item.file);
+							if (item.status === "??") intent.push(item.file);
+							plan.files.push(item);
+						}
+					}
 				}
 			}
 			check(files.length, "当前文章没有需要提交的改动");
 			if (build) {
 				check(process.env.npm_execpath, "构建检查需要通过 pnpm editor 启动");
-				await this.run(process.execPath, [process.env.npm_execpath, "run", "build"], { timeout: 300000 });
+				await this.run(process.execPath, [process.env.npm_execpath, "run", "build"], {
+					timeout: 300000,
+				});
 			}
 			const current = await this.plan(next || post);
 			check(next !== original || current.stamp === plan.stamp, "构建期间文件发生变化，请重新确认", 409);
 			check(
 				current.head === plan.head &&
 					current.branch === plan.branch &&
+					current.files.length === files.length &&
 					current.files.every(
 						(f) =>
 							files.includes(f.file) &&
@@ -203,7 +231,10 @@ export class Repository {
 		} catch (err) {
 			if ((await this.git("rev-parse", "HEAD")) === plan.head) {
 				if (intent.length) await this.git("restore", "--staged", "--", ...intent).catch(() => {});
-				if (raw && next !== original) atomic(lib.md(original.path), raw, next.version);
+				if (raw && next !== original) {
+					for (const undo of rollback.reverse()) undo();
+					atomic(lib.md(original.path), raw, next.version);
+				}
 			}
 			throw err;
 		}

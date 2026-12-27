@@ -1,0 +1,147 @@
+{
+  "id": "e6a5a7eab9ee",
+  "post": "ProxmoxVE定制DebianCloud系统镜像与创建虚拟机模板.md",
+  "year": "2025",
+  "images": [
+    {
+      "url": "https://picsur.kbxx.cc/i/c394679b-eb68-46d3-ae96-152d5df2fa25.webp",
+      "cover": true,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/cover.webp",
+      "width": 1890,
+      "height": 1417,
+      "bytes": 67588,
+      "sha256": "ff87258d2fa468f6f18ab0e77a5c8e7a80ff01c489befa1143b7f2f36ac9cb85",
+      "archivedAt": "2026-12-27T08:03:57.262Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/733a6e96-3031-4866-a875-e299ea39d660.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/001.webp",
+      "width": 1438,
+      "height": 1086,
+      "bytes": 14838,
+      "sha256": "7505b67115ffc3de7e299bf8709be6c685d333dd491b40d3792492179d5308a0",
+      "archivedAt": "2026-12-27T08:03:57.269Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/929d429b-9ed8-4103-807b-5b669b5b179c.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/002.webp",
+      "width": 1440,
+      "height": 1082,
+      "bytes": 22110,
+      "sha256": "51acab8b7553864b1cab38e4d5f2f37c7d5d716f3853c4b19f319f63afcac23f",
+      "archivedAt": "2026-12-27T08:03:57.272Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/6f084cc1-003b-4302-8145-5e5f2dff6f6d.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/003.webp",
+      "width": 1434,
+      "height": 1066,
+      "bytes": 24370,
+      "sha256": "875209066f784fbcda37323cfbfd19357d195648208cba9a4d196c5f6eceddd2",
+      "archivedAt": "2026-12-27T08:03:57.274Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/778f8804-d8c1-40dc-803b-435299eeb7cc.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/004.webp",
+      "width": 1430,
+      "height": 1068,
+      "bytes": 26150,
+      "sha256": "d91cd5be07f1fccba7c2ba9d8516facff1561486bb08357e0ae3ff6c435a576c",
+      "archivedAt": "2026-12-27T08:03:57.277Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/5f399cab-6da3-462a-ba87-aa24084a3d23.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/005.webp",
+      "width": 1430,
+      "height": 1068,
+      "bytes": 15344,
+      "sha256": "f78ac0480a444bc54e1a2def4a4de48c5733d7028205ddec74df8c3a74536044",
+      "archivedAt": "2026-12-27T08:03:57.280Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/1173ef72-58c0-4c23-b965-898b72f5085a.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/006.webp",
+      "width": 1428,
+      "height": 1076,
+      "bytes": 13044,
+      "sha256": "cc8ab3878260996107e87fe86dec9248d7ef615e0b8a84616cbb86ad937f6430",
+      "archivedAt": "2026-12-27T08:03:57.283Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/df666089-c1c6-40be-bf82-ce0caf8505bf.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/007.webp",
+      "width": 1428,
+      "height": 1074,
+      "bytes": 19888,
+      "sha256": "b60fb9a4b047eeaad2b2460f60e79bc503997359b0943e1af58eeb1da29cd43d",
+      "archivedAt": "2026-12-27T08:03:57.288Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/d756ec82-ac67-4546-886c-315516a7027c.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/008.webp",
+      "width": 1726,
+      "height": 748,
+      "bytes": 27376,
+      "sha256": "29d55930874bc36cf2775c708905d6ad47dcff58555dfb1dfd8c1b8605a5d902",
+      "archivedAt": "2026-12-27T08:03:57.290Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/bc7c34c2-5c6f-4186-bab2-bfa73ae47ee5.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/009.webp",
+      "width": 1594,
+      "height": 900,
+      "bytes": 36314,
+      "sha256": "16d9032e2df94147101914ded070754910feeea129edf92ff669507b6953ac71",
+      "archivedAt": "2026-12-27T08:03:57.296Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/378e8671-bc8e-4714-81af-2160229c992c.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/010.webp",
+      "width": 1228,
+      "height": 866,
+      "bytes": 42938,
+      "sha256": "d620f9b6d962438c22935c4d45ae50c182ad4fbb2c0dd24322df120abff7a2a0",
+      "archivedAt": "2026-12-27T08:03:57.298Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/9efc8ba5-dbd6-4dca-84d5-b5d2e58a012d.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/011.webp",
+      "width": 710,
+      "height": 426,
+      "bytes": 10760,
+      "sha256": "a3576f81be504fba5b77f2b088ec618de243b1b2d339dbac81a1901c5a33daf9",
+      "archivedAt": "2026-12-27T08:03:57.304Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/da02e58a-89c5-408f-9fb9-6c3534671e48.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/012.webp",
+      "width": 1642,
+      "height": 816,
+      "bytes": 28704,
+      "sha256": "a94281e99373f0d2f6d82b041697f52f47aab693f95ece0a67e29f5466b2b9a0",
+      "archivedAt": "2026-12-27T08:03:57.305Z"
+    },
+    {
+      "url": "https://picsur.kbxx.cc/i/38704628-8b5c-41d4-be7c-814938e22060.webp",
+      "cover": false,
+      "path": "public/image-backup/2025/e6a5a7eab9ee/013.webp",
+      "width": 1108,
+      "height": 476,
+      "bytes": 29600,
+      "sha256": "0e239d28f8f9925d5067d951a1ada349292bc7ddeedb401bb83d1090f7a3abb5",
+      "archivedAt": "2026-12-27T08:03:57.308Z"
+    }
+  ]
+}

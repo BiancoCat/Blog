@@ -6,6 +6,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { Library, check, inside, imageExt } from "./library.mjs";
 import { Repository } from "./repository.mjs";
+import { ImageArchive } from "./archive.mjs";
 import { configure, settings, importImage, uploadImage } from "./images.mjs";
 
 const folder = fileURLToPath(new URL(".", import.meta.url));
@@ -25,7 +26,7 @@ const types = {
 };
 const type = (file) => types[path.extname(file).slice(1).toLowerCase()] || "application/octet-stream";
 const allowed =
-	/^\/(?:app\.js|tools\.js|workspace\.js|paper\.css|editor\.css|assets\/(?:shapes\.js|marked\.js|bianco\.svg|seal\.svg|postcat\.png|landscapes\.png))$/;
+	/^\/(?:app\.js|tools\.js|workspace\.js|album\.js|album\.css|paper\.css|editor\.css|assets\/(?:shapes\.js|marked\.js|bianco\.svg|seal\.svg|postcat\.png|photocat\.png|landscapes\.png))$/;
 function show(url, file = false) {
 	const win = process.platform === "win32",
 		mac = process.platform === "darwin";
@@ -51,9 +52,10 @@ function siteInfo(root) {
 		url: config.match(/^\s*site:\s*["']([^"']+)/m)?.[1] || "",
 	};
 }
-export async function start({ root = site, home, port = 4322, open = false } = {}) {
+export async function start({ root = site, home, port = 4322, open = false, request } = {}) {
 	const lib = new Library(root, home),
-		git = new Repository(lib);
+		archive = new ImageArchive(lib, request),
+		git = new Repository(lib, archive);
 	const token = randomBytes(32).toString("hex");
 	const html = fs
 		.readFileSync(path.join(folder, "public/index.html"), "utf8")
@@ -100,7 +102,18 @@ export async function start({ root = site, home, port = 4322, open = false } = {
 					config: settings(lib),
 					site: siteInfo(root),
 					home: lib.home,
+					album: await archive.catalog(),
 				};
+			case "album":
+				return archive.catalog();
+			case "archive": {
+				const report = await archive.sync({
+					key: d.key,
+					verify: d.verify === true,
+					replace: d.replace,
+				});
+				return { report, album: await archive.catalog() };
+			}
 			case "list":
 				return lib.list();
 			case "save":
@@ -140,11 +153,19 @@ export async function start({ root = site, home, port = 4322, open = false } = {
 			case "import":
 				return importImage(lib, d);
 			case "upload":
-				return uploadImage(lib, d);
+				return uploadImage(lib, d, fetch, archive);
 			case "status":
 				return git.status();
-			case "plan":
+			case "plan": {
+				if (!d.post.trash && !lib.assert(d.post).draft) {
+					const report = await archive.sync({ pid: d.post.id });
+					check(
+						!report.errors.length,
+						"图片归档未完成，请检查相册后重试。" + (report.errors[0]?.message || ""),
+					);
+				}
 				return git.plan(d.post);
+			}
 			case "publish":
 				return git.publish(d);
 			case "push":
@@ -192,6 +213,7 @@ export async function start({ root = site, home, port = 4322, open = false } = {
 				if (q === "/" || q === "/index.html") return send(html, types.html);
 				let file;
 				if (allowed.test(q)) file = inside(path.join(folder, "public"), q.slice(1));
+				if (q === "/image-fallback.js") file = path.join(site, "public/image-fallback.js");
 				if (q === "/avatar.png") file = path.join(site, "public/favicon/favicon-light-128.png");
 				if (q === "/picture") {
 					const rel = params.get("path");

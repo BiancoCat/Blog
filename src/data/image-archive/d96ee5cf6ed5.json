@@ -1,0 +1,127 @@
+{
+  "id": "d96ee5cf6ed5",
+  "post": "vlan-and-ros-1/ROS+VLAN折腾(1).md",
+  "year": "2025",
+  "images": [
+    {
+      "url": "./image/image1.png",
+      "cover": true,
+      "path": "src/content/posts/vlan-and-ros-1/image/image1.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 407713,
+      "sha256": "29501bd9c8a463fa058d5a55b81426417d912b2e37f856a2cdd9666588f63580",
+      "archivedAt": "2026-12-27T08:03:57.315Z"
+    },
+    {
+      "url": "topology.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/topology.png",
+      "width": 4485,
+      "height": 2199,
+      "bytes": 383132,
+      "sha256": "9c82a19794ace19619ec3dd71cae50be2ea044257fec3da072943f36ca896601",
+      "archivedAt": "2026-12-27T08:03:57.316Z"
+    },
+    {
+      "url": "image.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image.png",
+      "width": 242,
+      "height": 132,
+      "bytes": 24220,
+      "sha256": "7bbde39ec2ed1ab0770d320341e31f9f12e9a4a8b33532647cc49d04f1701097",
+      "archivedAt": "2026-12-27T08:03:57.318Z"
+    },
+    {
+      "url": "image-1.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-1.png",
+      "width": 712,
+      "height": 484,
+      "bytes": 111787,
+      "sha256": "2b3a81066515c2644536f33ff2e1c9e13d8d22507eb3586063dcbe740388334d",
+      "archivedAt": "2026-12-27T08:03:57.321Z"
+    },
+    {
+      "url": "image-2.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-2.png",
+      "width": 1570,
+      "height": 806,
+      "bytes": 190914,
+      "sha256": "1f8ffc3dec784a6b8cf6920630212ae366846cee99ee213fd594c3ad0b700cd1",
+      "archivedAt": "2026-12-27T08:03:57.325Z"
+    },
+    {
+      "url": "Microsoft%20Edge%202025-12-25%2022.11.31.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/Microsoft Edge 2025-12-25 22.11.31.png",
+      "width": 1216,
+      "height": 606,
+      "bytes": 73599,
+      "sha256": "30b86bd9f406be572481d086a21994d93787606f3eb3b55b997e601403bef040",
+      "archivedAt": "2026-12-27T08:03:57.326Z"
+    },
+    {
+      "url": "Microsoft%20Edge%202025-12-25%2022.12.59.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/Microsoft Edge 2025-12-25 22.12.59.png",
+      "width": 940,
+      "height": 436,
+      "bytes": 58341,
+      "sha256": "cb714c13f778f7cc79a42af23e948de0d786a9567ca4c162bbd8575fb6f0fc19",
+      "archivedAt": "2026-12-27T08:03:57.328Z"
+    },
+    {
+      "url": "image-3.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-3.png",
+      "width": 492,
+      "height": 436,
+      "bytes": 54199,
+      "sha256": "6d56190d5d21614bebd89b9f8bd70b167a8a38b79356dbde521d1e25f34d2feb",
+      "archivedAt": "2026-12-27T08:03:57.329Z"
+    },
+    {
+      "url": "Microsoft%20Edge%202025-12-25%2022.31.33.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/Microsoft Edge 2025-12-25 22.31.33.png",
+      "width": 1204,
+      "height": 596,
+      "bytes": 71771,
+      "sha256": "d22b95e2e7a6c60b5ff096e8cd5cf4b7faf1889e05f4fad209ecacd2864959e0",
+      "archivedAt": "2026-12-27T08:03:57.330Z"
+    },
+    {
+      "url": "image-5.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-5.png",
+      "width": 1088,
+      "height": 362,
+      "bytes": 57805,
+      "sha256": "ea78bee288885857389a781f663c763433cad921a06d65079aafd31091325aa9",
+      "archivedAt": "2026-12-27T08:03:57.332Z"
+    },
+    {
+      "url": "image-4.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-4.png",
+      "width": 1192,
+      "height": 364,
+      "bytes": 50886,
+      "sha256": "24fe96d1f8f54780af05c38d760cebe9f31663b83fe2cb9481630171f14c7153",
+      "archivedAt": "2026-12-27T08:03:57.334Z"
+    },
+    {
+      "url": "image-6.png",
+      "cover": false,
+      "path": "src/content/posts/vlan-and-ros-1/image-6.png",
+      "width": 1200,
+      "height": 358,
+      "bytes": 48714,
+      "sha256": "9bcc04817223ad4ffe1a240d7567a9063db4c06adc82313ce0f2b12164dc64a3",
+      "archivedAt": "2026-12-27T08:03:57.335Z"
+    }
+  ]
+}

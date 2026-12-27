@@ -203,12 +203,32 @@ export function encode(p, old, manual = false) {
 		p.body.replace(/\r?\n/g, nl)
 	);
 }
-const md = new MarkdownIt();
-export function refs(p) {
-	const values = [p.cover];
-	for (const token of md.parse(p.body, {})) {
-		for (const child of token.children || []) if (child.type === "image") values.push(child.attrGet("src"));
+const md = new MarkdownIt({ html: true });
+export function pictureRefs(p) {
+	const values = [];
+	if (p.cover) values.push({ url: p.cover, cover: true });
+	const add = (url) => {
+		if (url && !/^(data:|#)/i.test(url)) values.push({ url, cover: false });
+	};
+	function visit(token) {
+		if (token.type === "image") add(token.attrGet("src"));
+		if (token.type === "html_inline" || token.type === "html_block") {
+			const html = token.content.replace(
+				/<!--[\s\S]*?-->|<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi,
+				"",
+			);
+			for (const m of html.matchAll(/<img\b[^>]*?\ssrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/gi))
+				add(md.utils.unescapeAll(m[1] || m[2] || m[3]));
+		}
 	}
+	for (const token of md.parse(p.body, {})) {
+		visit(token);
+		for (const child of token.children || []) visit(child);
+	}
+	return values;
+}
+export function refs(p) {
+	const values = pictureRefs(p).map((x) => x.url);
 	return [
 		...new Set(
 			values

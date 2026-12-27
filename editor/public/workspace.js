@@ -72,6 +72,7 @@ function hydrate() {
 		p.pending = (clean.pending?.[p.id] || []).filter((ref) => p.body.includes(ref) || p.cover === ref);
 	}
 	state = { ...blankPrefs, ...clean, posts };
+	if (["#album", "#desk", "#inbox"].includes(location.hash)) state.view = location.hash.slice(1);
 	const ordered = [...posts].sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
 	for (const [i, p] of ordered.entries()) p.stamp = i % 9;
 	state.tabs = state.tabs.filter((id) => post(id) && !post(id).trash);
@@ -203,6 +204,7 @@ async function refresh() {
 	});
 	for (const p of alive()) if (!newer.some((n) => n.id === p.id) && (!p.path || p.dirty)) newer.push(p);
 	state.posts = newer;
+	album.load(await api("album"));
 	state.tabs = state.tabs.filter((id) => post(id) && !post(id).trash);
 	chosen.clear();
 	render();
@@ -469,7 +471,7 @@ async function showPreview(p) {
 	if (!dialogs.open || p !== post()) return;
 	modal(
 		"文章预览 · " + (theme === "letter" ? "猫窝来信" : theme),
-		`<div class="previewtools">${btn("desktop", "Monitor", "桌面", "on")}${btn("phone", "Smartphone", "手机")}<a href="${esc(url)}" target="_blank" rel="noopener">在新标签页查看</a></div><div class="mock"><iframe title="博客实际预览" src="${esc(url)}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>`,
+		`<div class="previewtools">${btn("desktop", "Monitor", "桌面", "on")}${btn("phone", "Smartphone", "手机")}${btn("simulate", "CloudOff", "模拟外链故障", "", "", "aria-pressed=false")}<a href="${esc(url)}" target="_blank" rel="noopener">在新标签页查看</a></div><div class="mock"><iframe title="博客实际预览" src="${esc(url)}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>`,
 		"",
 		"preview",
 	);
@@ -502,6 +504,7 @@ async function preparePublish(p) {
 	if (p.pending?.length || uploads.has(p.id)) throw Error("请在文章属性中重试上传或选择保存在本地");
 	modal("发布文章", "<p>正在检查文件和分支状态…</p>");
 	const s = await api("plan", { post: p });
+	if (!p.trash && !p.draft) album.load(await api("album"));
 	if (!dialogs.open) return;
 	plan = { ...s, post: structuredClone(p) };
 	modal(
@@ -509,6 +512,7 @@ async function preparePublish(p) {
 		headInfo(s) +
 			`<h3>${esc(name(p))}</h3>
  ${p.trash ? '<p class="notice">提交删除并部署后，文章将从博客下线。</p>' : ""}
+ ${p.draft && s.pictures ? `<p class="notice">确认发布后会核对本文的 ${s.pictures} 处图片引用，归档缺失图片，随文章提交索引和备份。保留草稿时跳过公开归档。</p>` : ""}
  ${s.files.map((f) => `<details><summary>${esc(f.status)}　${esc(f.file)}</summary><pre>${esc(f.diff)}</pre></details>`).join("") || "<p>没有其他工作区改动</p>"}
  <p>仅提交以上文章变更及必要资源。点击文件名可看差异。</p>
  <label>提交信息<input id="message" value="${p.trash ? "delete" : p.draft ? "post" : "update"}: ${esc(name(p))}"></label>
@@ -540,6 +544,7 @@ async function publish() {
 	modal("正在提交", "<p>正在复核改动并执行 Git 操作，请稍候…</p>");
 	const r = await api("publish", payload);
 	if (r.post) Object.assign(p, r.post);
+	album.load(await api("album"));
 	dialogs.close();
 	render();
 	refreshGit();
@@ -1034,6 +1039,7 @@ async function init() {
 	repo = await api("init");
 	dbkey = "bianco.workspace." + repo.repo;
 	hydrate();
+	album.load(repo.album);
 	render();
 	installRail();
 	refreshGit();
@@ -1055,7 +1061,7 @@ async function init() {
 document.addEventListener(
 	"error",
 	(e) => {
-		if (e.target.matches?.(".teeth img")) e.target.remove();
+		if (e.target.matches?.(".teeth img") && !window.biancoImages.retried(e)) e.target.remove();
 	},
 	true,
 );

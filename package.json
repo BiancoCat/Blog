@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "editor": "node editor/server.mjs",
-    "editor:test": "node --test editor/test/editor.test.mjs",
+    "editor:test": "node --test editor/test/editor.test.mjs editor/test/archive.test.mjs",
+    "images:archive": "node editor/archive-cli.mjs",
     "start": "astro dev",
     "check": "astro check",
     "build": "astro build && pagefind --site dist",

@@ -55,7 +55,7 @@ export async function importImage(lib, { post, data, original }) {
 	if (!fs.existsSync(originalFile)) atomic(originalFile, bytes, null);
 	return { ref, upload: config.store === "picsur" && !!config.key && ext !== "svg" };
 }
-export async function uploadImage(lib, { post, ref }, request = fetch) {
+export async function uploadImage(lib, { post, ref }, request = fetch, archive) {
 	const disk = lib.assert(post);
 	const { key, url, store } = lib.config;
 	check(key && store === "picsur", "请先配置 Picsur");
@@ -81,5 +81,7 @@ export async function uploadImage(lib, { post, ref }, request = fetch) {
 	check(res.ok, "Picsur 上传失败 HTTP " + res.status);
 	const id = (await res.json()).data?.id;
 	check(typeof id === "string" && /^[\da-z-]+$/i.test(id), "Picsur 返回的图片 ID 无效");
-	return url + "/i/" + id + ext;
+	const source = url + "/i/" + id + ext;
+	archive?.remember(source, rel, digest(bytes));
+	return source;
 }

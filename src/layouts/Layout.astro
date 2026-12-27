@@ -162,6 +162,7 @@ const bannerOffset =
 
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
 
+		<script is:inline defer src={url("/image-fallback.js")}></script>
 	</head>
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
       	data-overlayscrollbars-initialize
@@ -293,7 +294,7 @@ function setClickOutsideToClose(panel: string, ignores: string[]) {
 				return;
 			}
 		}
-		panelDom!.classList.add("float-panel-closed");
+		panelDom?.classList.add("float-panel-closed");
 	});
 }
 setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
@@ -545,12 +546,15 @@ function createPhotoSwipe() {
 
 	lightbox.addFilter("domItemData", (itemData, element) => {
 		if (element instanceof HTMLImageElement) {
-			itemData.src = element.src
+			const original = element.src.split("#")[0]
+			const map = element.closest<HTMLElement>("[data-image-backups]")?.dataset.imageBackups
+			const backup = element.dataset.backup || (map && JSON.parse(map)[original])
+			itemData.src = !element.naturalWidth && backup ? backup : element.src
 
 			itemData.w = Number(element.naturalWidth || window.innerWidth)
 			itemData.h = Number(element.naturalHeight || window.innerHeight)
 
-			itemData.msrc = element.src
+			itemData.msrc = itemData.src
 		}
 
 		return itemData

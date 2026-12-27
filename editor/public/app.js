@@ -106,18 +106,24 @@ function topbar() {
 	document.documentElement.classList.toggle("dark", dark());
 	$("#mast").innerHTML =
 		`<div class="brandgroup">${icon("side", "Menu", "打开侧栏", "hamb")}<button class="brand" data-act="inbox"><img src="assets/bianco.svg" alt=""><span>Bianco <em>Editor</em></span></button></div>
-    <nav>${btn("inbox", "Mailbox", "信箱", state.view === "inbox" ? "selected" : "")}${btn("desk", "NotebookPen", "书桌", state.view === "desk" ? "selected" : "")}</nav>
+    <nav>${btn("inbox", "Mailbox", "信箱", state.view === "inbox" ? "selected" : "")}${btn("desk", "NotebookPen", "书桌", state.view === "desk" ? "selected" : "")}${btn("album", "Images", "相册", state.view === "album" ? "selected" : "")}</nav>
     <div class="topright">${btn("git", "GitBranch", branchLabel(), "branch", "Git 状态")}${sep}${icon("night", dark() ? "Sun" : "Moon", dark() ? "浅色模式" : "深色模式")}${icon("settings", "Settings", "偏好设置")}<img class="avatar" alt="Bianco" title="Bianco" src="/avatar.png"></div>`;
 }
 function render() {
 	hidePop();
 	if (!post() || post().trash) {
 		state.current = alive()[0]?.id;
-		if (!post()) state.view = "inbox";
+		if (!post() && state.view !== "album") state.view = "inbox";
 	}
 	document.body.className = state.view + (focusMode ? " focus" : "") + (fold ? " folded" : "");
-	document.title = (state.view === "inbox" ? "信箱" : name(post())) + " · Bianco Editor";
+	document.title =
+		(state.view === "inbox" ? "信箱" : state.view === "album" ? "相册" : name(post())) + " · Bianco Editor";
 	topbar();
+	if (state.view === "album") {
+		album.mount();
+		persist();
+		return;
+	}
 	rail.innerHTML = btn("new", "SquarePen", "新建文章", "new primary") + `<div id="sidebody"></div>`;
 	if (state.view === "inbox") {
 		inboxSide();
@@ -308,7 +314,7 @@ renderer.link = (t) => `<span class="link" title="${esc(t.href)}">${esc(t.text)}
 renderer.image = (t) => {
 	const src = imageUrl(t.href, post());
 	return src
-		? `<img class="inlinepic" data-ref="${esc(t.href)}" src="${esc(src)}" alt="${esc(t.text)}" loading="lazy">`
+		? `<img class="inlinepic" data-ref="${esc(t.href)}" src="${src}" alt="${esc(t.text)}" loading="lazy">`
 		: esc(t.text);
 };
 renderer.code = (t) => {
@@ -700,7 +706,7 @@ function go(view, id = state.current, fixed = true) {
 	drawer = "";
 	state.view = view;
 	chosen.clear();
-	if (location.hash) history.replaceState(null, "", "#" + view);
+	if (location.hash || view === "album") history.replaceState(null, "", "#" + view);
 	render();
 }
 function createNew() {
@@ -732,8 +738,20 @@ function onAction(a, el, xy) {
 		id = Number(v),
 		p = post(),
 		item = post(id);
+	if (op.startsWith("album-")) return run(album.action(op.slice(6), v, el));
 	if (extraActions.has(op)) return run(extraAction(op, id, el, v));
 	switch (op) {
+		case "album":
+			return run(album.open());
+		case "simulate": {
+			const frame = $(".mock iframe"),
+				target = new URL(frame.src);
+			if (target.searchParams.has("biancoOffline")) target.searchParams.delete("biancoOffline");
+			else target.searchParams.set("biancoOffline", "1");
+			el.setAttribute("aria-pressed", String(target.searchParams.has("biancoOffline")));
+			frame.src = target.href;
+			return;
+		}
 		case "side":
 			document.body.classList.toggle("mobileOpen");
 			return;
@@ -947,7 +965,9 @@ function onAction(a, el, xy) {
 		case "desktop":
 		case "phone":
 			$(".mock").classList.toggle("phone", op === "phone");
-			$$(".previewtools button").forEach((b) => b.classList.toggle("on", b === el));
+			$$(".previewtools button:not([data-act=simulate])").forEach((b) =>
+				b.classList.toggle("on", b === el),
+			);
 			return;
 		case "cancel":
 			return dialogs.close();
@@ -1002,6 +1022,7 @@ document.addEventListener("input", (e) => {
 	const t = e.target,
 		p = post();
 	if (t.id === "search") {
+		if (state.view === "album") return album.search(t.value);
 		if (state.view === "inbox") {
 			state.query = t.value;
 			state.page = 1;
@@ -1083,6 +1104,7 @@ document.addEventListener("selectionchange", () => {
 	}, 130);
 });
 document.addEventListener("keydown", (e) => {
+	if (state?.view === "album" && !e.isComposing && album.key(e)) return;
 	if (e.isComposing || dialogs.open) return;
 	const t = e.target,
 		k = e.key.toLowerCase(),
