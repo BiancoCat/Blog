@@ -691,8 +691,8 @@ kbd {
 .teeth > * {
 	width: 100%;
 	min-width: 0;
-	background-image: url("assets/landscapes.png");
-	background-size: 301.5% 302%;
+	background-position: center;
+	background-size: cover;
 	box-shadow: inset 0 0 0 1px #79452026;
 }
 .teeth img {
@@ -1532,9 +1532,6 @@ label.toggle {
 .cover .teeth {
 	mask: none;
 	padding: 0;
-}
-.cover .land {
-	background-size: 301% 380%;
 }
 .cover > span:last-child {
 	position: absolute;

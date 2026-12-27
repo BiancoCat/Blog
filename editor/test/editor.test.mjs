@@ -9,6 +9,12 @@ import { Library, encode, parse, route, prefix } from "../library.mjs";
 import { Repository } from "../repository.mjs";
 import { start } from "../server.mjs";
 import { configure, importImage, uploadImage } from "../images.mjs";
+import {
+	defaultIllustration,
+	illustrations,
+	pickIllustration,
+	postCover,
+} from "../../src/utils/illustrations.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 function fixture(t) {
@@ -44,6 +50,49 @@ test("existing articles round-trip without rewriting Markdown", (t) => {
 		assert.equal(encode(p, parse(raw)), raw, p.path);
 	}
 	assert.equal(route("中文/A + B/index.md"), "中文/a--b");
+});
+test("all 25 numbered illustrations are available and manual images take priority", () => {
+	assert.equal(new Set(illustrations).size, 25);
+	for (const [i, url] of illustrations.entries()) {
+		assert.equal(postCover("post.md", { autoCover: i + 1, image: "" }), url);
+		assert.ok(fs.statSync(path.join(root, "public", url)).size > 0);
+	}
+	const image = "https://example.org/cover.png";
+	assert.equal(postCover("post.md", { image, autoCover: 2 }), image);
+	assert.equal(postCover("dir\\note.md", {}), postCover("dir/note.md", { image: " " }));
+	assert.equal(pickIllustration(Array.from({ length: 24 }, (_, i) => i + 1)), 25);
+});
+test("cover selection persists across saves, manual overrides, moves and fresh checkouts", (t) => {
+	const { lib, draft, dir, tmp } = fixture(t);
+	const saved = lib.save(draft);
+	const number = saved.autoCover;
+	assert.ok(number >= 1 && number <= illustrations.length);
+	assert.match(saved.yaml, new RegExp("^autoCover: " + number + "$", "m"));
+	const custom = lib.save({ ...saved, title: "新标题", cover: "./manual.png" });
+	const restored = lib.save({ ...custom, cover: "" });
+	assert.equal(restored.autoCover, number);
+	const moved = lib.move(restored, "新目录");
+	const fresh = new Library(dir, path.join(tmp, "fresh"));
+	assert.equal(fresh.read(moved.path).illustration, number);
+	assert.notEqual(lib.move(moved, "复制文章", true).autoCover, number);
+	assert.throws(
+		() =>
+			lib.save({ ...moved, yaml: moved.yaml.replace(/autoCover: \d+/, "autoCover: 99") }, { manual: true }),
+		/autoCover/,
+	);
+});
+test("older posts and pnpm new-post use the same defaults as the site", (t) => {
+	const { lib, dir } = fixture(t);
+	fs.writeFileSync(lib.md("old.md"), "---\ntitle: old\npublished: 2025-01-01\nimage: /my.webp\n---\n");
+	const cleared = lib.save({ ...lib.read("old.md"), cover: "" });
+	assert.equal(cleared.autoCover, defaultIllustration("old.md"));
+	fs.writeFileSync(lib.md("unmarked.md"), "---\ntitle: note\npublished: 2025-01-02\n---\n");
+	const note = lib.read("unmarked.md");
+	assert.equal(lib.move(note, "moved").autoCover, note.illustration);
+	execFileSync(process.execPath, [path.join(root, "scripts/new-post.js"), "CLI"], { cwd: dir });
+	const p = lib.read("CLI.md");
+	assert.ok(illustrations[p.autoCover - 1]);
+	assert.equal(postCover(p.path, { autoCover: p.autoCover }), illustrations[p.illustration - 1]);
 });
 test("YAML preservation, dated updates, snapshots, stale writes, copy, rename, trash and restore", (t) => {
 	const { lib, draft } = fixture(t);

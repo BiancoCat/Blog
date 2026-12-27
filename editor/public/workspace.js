@@ -73,8 +73,6 @@ function hydrate() {
 	}
 	state = { ...blankPrefs, ...clean, posts };
 	if (["#album", "#desk", "#inbox"].includes(location.hash)) state.view = location.hash.slice(1);
-	const ordered = [...posts].sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
-	for (const [i, p] of ordered.entries()) p.stamp = i % 9;
 	state.tabs = state.tabs.filter((id) => post(id) && !post(id).trash);
 	if (!post() || post().trash) state.current = alive().sort(byDate)[0]?.id;
 	if (state.cat && !cats().includes(state.cat)) state.cat = "";
@@ -200,7 +198,7 @@ async function refresh() {
 			if (live.version !== p.version) live.conflict = true;
 			return live;
 		}
-		return { ...p, fav: live?.fav, pending: live?.pending, stamp: live?.stamp ?? p.stamp };
+		return { ...p, fav: live?.fav, pending: live?.pending };
 	});
 	for (const p of alive()) if (!newer.some((n) => n.id === p.id) && (!p.path || p.dirty)) newer.push(p);
 	state.posts = newer;

@@ -7,6 +7,7 @@ import fs from "node:fs";
 import { Library, check, inside, imageExt } from "./library.mjs";
 import { Repository } from "./repository.mjs";
 import { ImageArchive } from "./archive.mjs";
+import { illustrations } from "../src/utils/illustrations.mjs";
 import { configure, settings, importImage, uploadImage } from "./images.mjs";
 
 const folder = fileURLToPath(new URL(".", import.meta.url));
@@ -98,6 +99,7 @@ export async function start({ root = site, home, port = 4322, open = false, requ
 			case "init":
 				return {
 					posts: lib.list(),
+					illustrations,
 					repo: lib.repo,
 					config: settings(lib),
 					site: siteInfo(root),

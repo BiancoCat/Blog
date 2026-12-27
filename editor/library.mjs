@@ -5,6 +5,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { slug } from "github-slugger";
 import YAML from "yaml";
 import MarkdownIt from "markdown-it";
+import { defaultIllustration, illustrations, pickIllustration } from "../src/utils/illustrations.mjs";
 
 export const digest = (x) => createHash("sha256").update(x).digest("hex");
 export const today = () =>
@@ -83,6 +84,7 @@ const fields = {
 	updated: "updated",
 	desc: "description",
 	cover: "image",
+	autoCover: "autoCover",
 	tags: "tags",
 	cat: "category",
 	draft: "draft",
@@ -94,6 +96,7 @@ const defaults = {
 	updated: "",
 	desc: "",
 	cover: "",
+	autoCover: 0,
 	tags: [],
 	cat: "",
 	draft: false,
@@ -109,6 +112,10 @@ function validate(p) {
 		);
 	}
 	check(p.title.trim(), "请填写文章标题");
+	check(
+		Number.isInteger(p.autoCover) && p.autoCover >= 0 && p.autoCover <= illustrations.length,
+		"请检查 autoCover 插图编号",
+	);
 	for (const d of [p.date, ...(p.updated ? [p.updated] : [])])
 		check(
 			/^\d{4}-\d\d-\d\d$/.test(d) &&
@@ -123,7 +130,9 @@ function header(yaml) {
 	const data = doc.toJS({ maxAliasCount: 30 });
 	const p = { ...defaults };
 	for (const [key, name] of Object.entries(fields))
-		if (data[name] !== undefined) p[key] = data[name] === null && key === "cat" ? "" : data[name];
+		if (data[name] !== undefined)
+			p[key] = data[name] === null && (key === "cat" || key === "cover") ? "" : data[name];
+	check(data.autoCover !== 0, "autoCover 插图编号从 1 开始");
 	validate(p);
 	return { props: p, doc, custom: typeof data.slug === "string" ? data.slug : "" };
 }
@@ -160,7 +169,7 @@ export function encode(p, old, manual = false) {
 		for (const [k, field] of Object.entries(fields)) {
 			const value = p[k];
 			if (old && JSON.stringify(old.props[k]) === JSON.stringify(value)) continue;
-			if (!old && k === "updated" && !value) continue;
+			if (!old && (k === "updated" || k === "autoCover") && !value) continue;
 			const node = old?.doc.get(field, true);
 			const serialized =
 				k === "date" || k === "updated"
@@ -243,6 +252,14 @@ export function refs(p) {
 		),
 	];
 }
+
+// A hand-written post can rely on its original path until the editor renames it.
+function pinBeforeRename(raw, rel) {
+	const old = parse(raw);
+	if (old.error || old.props.cover.trim() || old.props.autoCover) return raw;
+	return encode({ ...old.props, body: old.body, autoCover: defaultIllustration(rel) }, old);
+}
+
 export class Library {
 	constructor(root, home) {
 		this.root = fs.realpathSync(root);
@@ -288,7 +305,7 @@ export class Library {
 			yaml,
 			error,
 			title: error ? posix.basename(rel, ".md") : props.title,
-			stamp: id % 9,
+			illustration: props.autoCover || defaultIllustration(rel),
 		};
 	}
 	read(rel) {
@@ -387,6 +404,10 @@ export class Library {
 			check(!this.list().some((a) => a.id === p.id), "文章标识重复，请恢复新副本", 409);
 			p.path = this.next(p.stem || p.title);
 			p.draft = true;
+			p.autoCover ||= pickIllustration();
+		} else {
+			p.autoCover = old.autoCover;
+			if (!p.autoCover && old.cover.trim() && !p.cover.trim()) p.autoCover = old.illustration;
 		}
 		const file = this.md(p.path);
 		const raw = old ? fs.readFileSync(file, "utf8") : null;
@@ -435,7 +456,7 @@ export class Library {
 		let rel = record.path;
 		if (newName) rel = posix.join(posix.dirname(rel), safeName(newName) + ".md");
 		this.unique(rel, id, parse(raw).custom);
-		atomic(this.md(rel), raw, null);
+		atomic(this.md(rel), rel === record.path ? raw : pinBeforeRename(raw, record.path), null);
 		this.index.ids[rel] = id;
 		delete this.index.removed[id];
 		this.persist();
@@ -467,6 +488,7 @@ export class Library {
 		this.snapshot(p);
 		if (copy) {
 			const q = { ...p, title: stem, draft: true, date: today(), updated: "" };
+			q.autoCover = pickIllustration([p.illustration]);
 			for (const img of refs(p)) {
 				check(imageExt.test(img), "不支持复制该资源");
 				const from = this.file(img),
@@ -482,6 +504,9 @@ export class Library {
 			}
 			atomic(target, encode(q, parse(raw)), null);
 		} else {
+			const pinned = pinBeforeRename(raw, p.path);
+			let from = src,
+				to = target;
 			if (nest) {
 				const oldDir = path.dirname(src);
 				check(
@@ -503,8 +528,16 @@ export class Library {
 					),
 					"其他文章仍在引用此目录的图片",
 				);
-				fs.renameSync(oldDir, path.dirname(target));
-			} else fs.renameSync(src, target);
+				from = oldDir;
+				to = path.dirname(target);
+			}
+			if (pinned !== raw) atomic(src, pinned, p.version);
+			try {
+				fs.renameSync(from, to);
+			} catch (error) {
+				if (pinned !== raw) atomic(src, raw, digest(pinned));
+				throw error;
+			}
 			this.index.previous[p.id] ??= [];
 			this.index.previous[p.id].push(
 				p.path,

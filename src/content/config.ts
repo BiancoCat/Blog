@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { illustrations } from "../utils/illustrations.mjs";
 
 const postsCollection = defineCollection({
 	schema: z.object({
@@ -7,7 +8,8 @@ const postsCollection = defineCollection({
 		updated: z.date().optional(),
 		draft: z.boolean().optional().default(false),
 		description: z.string().optional().default(""),
-		image: z.string().optional().default(""),
+		image: z.string().nullish().transform((value) => value ?? ""),
+		autoCover: z.number().int().min(1).max(illustrations.length).optional(),
 		shareCrop: z.object({
 			zoom: z.number().min(1).max(3).default(1),
 			y: z.number().min(0).max(1).default(0.5),

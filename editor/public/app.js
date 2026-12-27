@@ -46,9 +46,12 @@ function count(p) {
 	return `${n.toLocaleString()} 字　·　约 ${Math.max(1, Math.ceil(n / 340))} 分钟`;
 }
 function stamp(p) {
-	let pos = `${(p.stamp % 3) * 50}% ${Math.floor(p.stamp / 3) * 50}%`;
-	const photo = imageUrl(p.cover, p);
-	return `<span class="stamp"><span class="teeth"><span class="land" style="background-position:${pos}"></span>${photo ? `<img alt="" src="${photo}">` : ""}</span></span>`;
+	const illustration = imageUrl(repo.illustrations[coverNumber(p) - 1], p);
+	const photo = imageUrl(p.cover.trim(), p);
+	return `<span class="stamp"><span class="teeth"><span class="land" style="background-image:url('${illustration}')"></span>${photo ? `<img alt="" src="${photo}">` : ""}</span></span>`;
+}
+function coverNumber(p) {
+	return p.autoCover || p.illustration || (p.id % repo.illustrations.length) + 1;
 }
 function catMark(c) {
 	return `<span class="category c${cats().indexOf(c || "未分类") % 5}">${esc(c || "未分类")}</span>`;
@@ -623,9 +626,9 @@ function draw() {
 	if (drawer === "properties") {
 		d.innerHTML =
 			header("文章属性") +
-			`<div class="fields"><label>文章封面</label>
+			`<div class="fields"><label>文章封面${p.cover.trim() ? "" : " · 自动插图 " + String(coverNumber(p)).padStart(2, "0")}</label>
       <button class="cover" data-act="cover">${stamp(p)}<span>${ico("ImagePlus", 16)} 更换图片</span></button>
-      <div class="linebuttons">${btn("chooseCover", null, "从正文选择")}${btn("coverURL", null, "外链")}${btn("noCover", null, "清除")}</div><label>文章摘要<textarea data-field="desc" rows="4" placeholder="写一段简单的摘要…">${esc(p.desc)}</textarea></label>
+      <div class="linebuttons">${btn("chooseCover", null, "从正文选择")}${btn("coverURL", null, "外链")}${p.cover ? btn("noCover", null, "恢复插图") : ""}</div><label>文章摘要<textarea data-field="desc" rows="4" placeholder="写一段简单的摘要…">${esc(p.desc)}</textarea></label>
       ${btn("excerpt", null, "从正文提取", "textlink")}
       <label>分类<input data-field="cat" list="options" value="${esc(p.cat)}" placeholder="未分类"></label><datalist id="options">${cats()
 				.map((c) => `<option>${esc(c)}</option>`)
@@ -710,7 +713,9 @@ function go(view, id = state.current, fixed = true) {
 	render();
 }
 function createNew() {
-	let id = crypto.getRandomValues(new Uint32Array(1))[0];
+	const id = crypto.getRandomValues(new Uint32Array(1))[0];
+	const used = new Set(alive().filter((p) => !p.cover).map(coverNumber));
+	const unused = repo.illustrations.map((_, i) => i + 1).filter((n) => !used.has(n));
 	const obj = {
 		id,
 		title: "",
@@ -721,7 +726,7 @@ function createNew() {
 		cover: "",
 		updated: "",
 		lang: "",
-		stamp: id % 9,
+		autoCover: unused.length ? unused[id % unused.length] : (id % repo.illustrations.length) + 1,
 		fav: false,
 		draft: true,
 		date: today(),

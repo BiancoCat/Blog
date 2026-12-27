@@ -2,6 +2,7 @@
 
 import fs from "fs"
 import path from "path"
+import { pickIllustration } from "../src/utils/illustrations.mjs"
 
 function getDate() {
   const today = new Date()
@@ -47,6 +48,7 @@ title: ${args[0]}
 published: ${getDate()}
 description: ''
 image: ''
+autoCover: ${pickIllustration()}
 tags: []
 category: ''
 draft: false 

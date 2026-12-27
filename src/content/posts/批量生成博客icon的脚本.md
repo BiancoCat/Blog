@@ -3,6 +3,7 @@ title: 批量生成博客icon的脚本
 published: 2025-12-19
 description: ''
 image: ''
+autoCover: 17
 tags: [macOS, shell]
 category: '脚本'
 draft: false 
