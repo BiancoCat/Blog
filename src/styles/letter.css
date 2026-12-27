@@ -292,8 +292,10 @@ body:not(.lg\:is-home) #letter-hero {
 	html:not(.opening-letter) #letter-scene {
 		transition: transform 0.35s;
 	}
-	html:not(.opening-letter) #letter-art:hover #letter-scene {
-		transform: rotate(3deg) translateY(-4px);
+	@media (hover: hover) and (min-aspect-ratio: 4 / 5) {
+		html:not(.opening-letter) #letter-art:hover #letter-scene {
+			transform: rotate(3deg) translateY(-4px);
+		}
 	}
 }
 .opening-letter #top-row,
@@ -340,30 +342,66 @@ body:not(.lg\:is-home) #letter-hero {
 		opacity: 1 !important;
 	}
 }
+#letter-decor .flight-arc,
+#letter-note .letter-ornament {
+	display: none;
+}
 @media (max-aspect-ratio: 4 / 5) {
+	/* Prevent the enlarged SVG from widening the mobile layout viewport. */
+	body.lg\:is-home #page-panel {
+		overflow-x: clip;
+	}
+	/* --spread goes from the open letter (1) to its place in the header (0). */
+	#letter-scene {
+		scale: 1.2;
+	}
+	.opening-letter #letter-art {
+		will-change: auto;
+	}
+	#letter-note .letter-address {
+		display: none;
+	}
+	#letter-note .letter-ornament {
+		display: block;
+	}
+	#letter-note .letter-caption {
+		font-size: 20px;
+	}
 	#letter-decor {
 		--spread: 0;
 	}
-	#letter-decor > g:nth-child(1) {
-		translate: calc(130px * var(--spread)) calc(-205px * var(--spread));
+	#letter-decor .cat {
+		transform: translate(-284px, -148px) rotate(-12deg) scale(0.97);
+		translate: calc(119px * var(--spread)) calc(-192px * var(--spread));
 	}
-	#letter-decor > g:nth-child(2) {
-		translate: calc(-119px * var(--spread)) calc(100px * var(--spread));
+	#letter-decor .plane {
+		transform: translate(298px, -160px) rotate(6deg);
+		translate: calc(-133px * var(--spread)) calc(-200px * var(--spread));
 	}
-	#letter-decor > g:nth-child(3) {
-		translate: calc(-200px * var(--spread)) calc(-125px * var(--spread));
+	#letter-decor .flight-path,
+	#letter-decor .rays,
+	#letter-decor .paw-right {
+		display: none;
 	}
-	#letter-decor > g:nth-child(4) {
-		translate: calc(120px * var(--spread)) calc(124px * var(--spread));
+	#letter-decor .flight-arc {
+		display: block;
+		opacity: calc(5 * var(--spread) - 4);
 	}
-	#letter-decor > g:nth-child(6) {
-		translate: calc(145px * var(--spread)) 0;
+	#letter-decor .star-left {
+		translate: calc(106px * var(--spread)) calc(110px * var(--spread));
 	}
-	#letter-decor > g:nth-child(7) {
-		translate: calc(385px * var(--spread)) calc(-522px * var(--spread));
+	#letter-decor .star-right {
+		translate: calc(-125px * var(--spread)) calc(123px * var(--spread));
 	}
-	#letter-decor > g:nth-child(8) {
-		translate: calc(-142px * var(--spread)) 0;
+	#letter-decor .spark-left {
+		translate: 136px 0;
+	}
+	#letter-decor .spark-right {
+		translate: 39px 101px;
+	}
+	#letter-decor .paw-pair {
+		transform: translate(-28px, 336px) rotate(-28deg) scale(0.92);
+		opacity: var(--spread);
 	}
 }
 /* Postcards and index */
@@ -860,6 +898,18 @@ body:not(.lg\:is-home) #content-wrapper > div:has(> .card-base) {
 	#post-container h1[data-pagefind-body] {
 		font-size: 1.6rem;
 	}
+	/* Keep diagrams intact and give the cover a narrow paper border. */
+	#post-cover {
+		padding: 4px;
+		border: 1px solid var(--edge);
+		border-radius: 0.68rem;
+		box-shadow: 0 2px 0 #92543116;
+		margin-bottom: 1.45rem;
+	}
+	#post-cover img {
+		height: auto;
+		border-radius: 0.4rem;
+	}
 	.archive-heading {
 		margin-bottom: 0.86rem;
 	}
@@ -897,6 +947,56 @@ body:not(.lg\:is-home) #content-wrapper > div:has(> .card-base) {
 	.letter-signature p {
 		font-size: 3.26vw;
 		letter-spacing: 0;
+	}
+	/* Keep the stamp beside the title and summary, even when the title wraps. */
+	#content-wrapper .post-list {
+		grid-auto-rows: auto;
+		gap: 1.1rem;
+	}
+	#content-wrapper .post-card {
+		grid-template-rows: auto auto auto 1fr auto;
+		min-height: 14.25rem;
+		padding: 0.92rem 1.1rem 0.82rem;
+	}
+	#content-wrapper .post-card:has(.post-image) {
+		column-gap: 0.94rem;
+	}
+	.post-card:has(.post-image) .post-meta {
+		grid-column: 1 / -1;
+	}
+	.post-copy .post-title {
+		grid-area: 2 / 1;
+		margin: 0.65rem 0 0.43rem;
+		line-height: 1.36;
+		font-size: 1.23rem;
+	}
+	.post-copy > .line-clamp-2 {
+		grid-area: 3 / 1;
+		margin-bottom: 0.92rem;
+		-webkit-line-clamp: 3;
+		line-height: 1.53;
+	}
+	.post-copy .post-detail {
+		grid-row: 5;
+	}
+	.post-card .post-image {
+		grid-area: 2 / 2 / 5 / 3;
+		transform: rotate(3deg);
+		margin-block: 0.9rem 1.05rem;
+		padding: 7px;
+	}
+	.post-image .stamp-photo {
+		width: clamp(5.8rem, 25vw, 8rem);
+	}
+	.post-image .stamp-postmark {
+		width: clamp(3.35rem, 14vw, 3.9rem);
+		top: clamp(-0.92rem, -3.3vw, -0.73rem);
+		right: -0.42rem;
+	}
+}
+@media (max-width: 409px) {
+	.post-card:has(.post-image) .post-copy > .line-clamp-2 {
+		-webkit-line-clamp: 2;
 	}
 }
 

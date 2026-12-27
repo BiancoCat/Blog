@@ -18,6 +18,7 @@ function markCurrentPage() {
 
 function initLetter(button: HTMLButtonElement) {
 	const root = document.documentElement;
+	const scene = button.querySelector<SVGSVGElement>("#letter-scene")!;
 	const mail = button.querySelector<SVGGElement>("#letter-mail")!;
 	const flap = button.querySelector<SVGGElement>("#letter-flap")!;
 	const note = button.querySelector<SVGGElement>("#letter-note")!;
@@ -50,14 +51,22 @@ function initLetter(button: HTMLButtonElement) {
 		const box = button.getBoundingClientRect();
 		if (!box.width) return;
 		const dx = innerWidth / 2 - box.left - box.width / 2;
-		const dy = innerHeight / 2 - box.top - box.height / 2;
-		const scale =
-			Math.min(
-				innerWidth * (innerWidth < 640 ? 1.39 : 1.02),
-				innerHeight * 1.32,
-			) / box.width;
+		const portrait = smallScreen.matches;
+		const dy = innerHeight * (portrait ? 0.52 : 0.5) - box.top - box.height / 2;
+		// Measure the illustration itself: the phone header enlarges the SVG.
+		const portraitWidth = Math.min(innerWidth * 1.5, innerHeight * 1.08);
+		const scale = portrait
+			? portraitWidth / scene.getBoundingClientRect().width
+			: Math.min(
+					innerWidth * (innerWidth < 640 ? 1.39 : 1.02),
+					innerHeight * 1.32,
+				) / box.width;
+		// SVG units in the 1000-wide viewBox. Start below the fold on tall phones.
+		const entryOffset = portrait
+			? 175 + (480 * innerHeight) / portraitWidth
+			: 460;
 		root.classList.add("opening-letter");
-		const scraps = Array.from({ length: 28 }, (_, i) => {
+		const scraps = Array.from({ length: portrait ? 20 : 28 }, (_, i) => {
 			const piece = document.createElementNS(
 				"http://www.w3.org/2000/svg",
 				"rect",
@@ -84,8 +93,10 @@ function initLetter(button: HTMLButtonElement) {
 			const lift = pop(progress(875, 1580));
 			const stickers = pop(progress(685, 1450));
 			const settle = 1 - ease(progress(1920, 2740));
-			button.style.transform = `translate(${dx * settle}px,${dy * settle}px) scale(${1 + (scale - 1) * settle})`;
-			mail.style.transform = `translateY(${62 * open + (1 - enter) * 460}px) rotate(${9 * (1 - enter) - 5}deg) scale(${0.76 + 0.24 * enter})`;
+			// Shrink before drifting right so the envelope stays inside the screen.
+			const horizontal = portrait ? 1 - (1 - settle) ** 2 : settle;
+			button.style.transform = `translate(${dx * horizontal}px,${dy * settle}px) scale(${1 + (scale - 1) * settle})`;
+			mail.style.transform = `translateY(${62 * open + (1 - enter) * entryOffset}px) rotate(${9 * (1 - enter) - 5}deg) scale(${0.76 + 0.24 * enter})`;
 			if (open < 0.5 && flap.nextElementSibling !== seal)
 				mail.insertBefore(flap, seal);
 			if (open >= 0.5 && flap.nextElementSibling !== note)
@@ -96,15 +107,20 @@ function initLetter(button: HTMLButtonElement) {
 			);
 			note.style.transform = `translateY(${-176 * lift}px) rotate(${5 * lift}deg)`;
 			seal.style.transform = `translateY(14px) rotate(-14deg) scale(${1 - ease(progress(380, 620)) + pop(progress(1060, 1460))})`;
-			decor.style.transform = `scale(${stickers}) rotate(${(stickers - 1) * 30}deg)`;
-			if (smallScreen.matches)
+			if (portrait) {
+				// Let the stickers pop into place around the note, clear of the text.
+				decor.style.opacity = String(ease(progress(720, 980)));
+				decor.style.transform = `scale(${0.87 + stickers * 0.13})`;
 				decor.style.setProperty("--spread", String(settle));
+			} else {
+				decor.style.transform = `scale(${stickers}) rotate(${(stickers - 1) * 30}deg)`;
+			}
 			const burst = 1 - (1 - progress(620, 2160)) ** 3;
 			scraps.forEach((piece, i) => {
 				const r = (320 + ((i * 31) % 245)) * burst;
-				const x = r * Math.cos(i * 2.4) * (smallScreen.matches ? 0.74 : 1.08);
+				const x = r * Math.cos(i * 2.4) * (portrait ? 0.66 : 1.08);
 				const y =
-					r * Math.sin(i * 2.4) * (smallScreen.matches ? 1.14 : 0.78) +
+					r * Math.sin(i * 2.4) * (portrait ? 1.06 : 0.78) +
 					100 * progress(780, 2300) -
 					64;
 				piece.setAttribute(
@@ -114,7 +130,7 @@ function initLetter(button: HTMLButtonElement) {
 			});
 			root.style.setProperty(
 				"--letter-reveal",
-				String(ease(progress(1930, 2650))),
+				String(ease(progress(portrait ? 2210 : 1930, 2650))),
 			);
 			if (t >= 2740) finish();
 			else frame = requestAnimationFrame(draw);
