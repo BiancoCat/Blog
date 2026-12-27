@@ -4,6 +4,8 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "editor": "node editor/server.mjs",
+    "editor:test": "node --test editor/test/editor.test.mjs",
     "start": "astro dev",
     "check": "astro check",
     "build": "astro build && pagefind --site dist",
@@ -13,7 +15,7 @@
     "new-post": "node scripts/new-post.js",
     "format": "biome format --write ./src",
     "lint": "biome check --write ./src",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "node -e \"if (!(process.env.npm_config_user_agent || '').startsWith('pnpm/')) throw Error('Use pnpm install')\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
@@ -67,7 +69,9 @@
     "@types/markdown-it": "^14.1.2",
     "@types/mdast": "^4.0.4",
     "@types/sanitize-html": "^2.16.0",
-    "postcss-import": "^16.1.1"
+    "github-slugger": "2.0.0",
+    "postcss-import": "^16.1.1",
+    "yaml": "2.8.2"
   },
   "packageManager": "pnpm@9.14.4"
 }

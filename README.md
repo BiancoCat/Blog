@@ -39,6 +39,22 @@
 
 
 ## 🚀 使用方法
+
+### Bianco Editor 本地写作
+
+安装依赖后在仓库根目录运行以下命令，就能用浏览器管理文章。
+
+```sh
+pnpm install
+pnpm editor
+```
+
+编辑器默认打开 `http://127.0.0.1:4322/`，端口冲突时以终端输出为准。按 Ctrl+C 退出。**编辑会自动写入本地 Markdown，Git 提交和推送需另行确认。** 初次进入「设置」配置 Picsur，未配置时图片保存在本地。
+
+详见 [本地编辑器使用指南](./editor/README.md)。
+
+### 手动创建文章
+
 1. Fork 此仓库
 2. 进行本地开发，Clone 新的仓库，执行 `pnpm install` 以安装依赖  
    - 若未安装 [pnpm](https://pnpm.io)，执行 `npm install -g pnpm`

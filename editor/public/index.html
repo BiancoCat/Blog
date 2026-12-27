@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="session" content="SESSION_TOKEN" />
+		<title>Bianco Editor · 信箱</title>
+		<link rel="icon" href="assets/bianco.svg" />
+		<link rel="stylesheet" href="katex.css" />
+		<link rel="stylesheet" href="paper.css" />
+		<link rel="stylesheet" href="editor.css" />
+		<script defer src="assets/shapes.js"></script>
+		<script defer src="assets/marked.js"></script>
+		<script defer src="katex.js"></script>
+		<script defer src="app.js"></script>
+		<script defer src="tools.js"></script>
+		<script defer src="workspace.js"></script>
+	</head>
+	<body>
+		<header id="mast"></header>
+		<div id="workspace">
+			<div id="scrim" data-act="dismissSide"></div>
+			<aside id="rail"></aside>
+			<main></main>
+		</div>
+		<div id="palette" hidden></div>
+		<dialog></dialog>
+		<div id="toast" role="status" hidden></div>
+		<input
+			type="file"
+			hidden
+			id="pick"
+			accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif"
+			multiple
+		/>
+	</body>
+</html>
